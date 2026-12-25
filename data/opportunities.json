@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "title": "Mitacs Globalink Research Internship",
+    "type": "internship",
+    "organization": "Mitacs",
+    "country": "Canada",
+    "city": "Ottawa",
+    "lat": 45.42,
+    "lng": -75.70,
+    "summary": "Research internship at Canadian universities for international undergraduates.",
+    "deadline": null,
+    "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/"
+  },
+  {
+    "id": 2,
+    "title": "DAAD RISE Germany",
+    "type": "internship",
+    "organization": "DAAD",
+    "country": "Germany",
+    "city": "Bonn",
+    "lat": 50.73,
+    "lng": 7.10,
+    "summary": "Summer research internships in Germany for undergraduates in science and engineering.",
+    "deadline": null,
+    "url": "https://www.daad.de/rise/en/"
+  },
+  {
+    "id": 3,
+    "title": "CERN openlab Summer Student Programme",
+    "type": "internship",
+    "organization": "CERN",
+    "country": "Switzerland",
+    "city": "Geneva",
+    "lat": 46.23,
+    "lng": 6.05,
+    "summary": "Summer programme on computing and data science projects at CERN.",
+    "deadline": null,
+    "url": "https://openlab.cern/summer-student-programme"
+  },
+  {
+    "id": 4,
+    "title": "Google Summer of Code",
+    "type": "contest",
+    "organization": "Google",
+    "country": "USA",
+    "city": "Mountain View",
+    "lat": 37.39,
+    "lng": -122.08,
+    "summary": "Work on open-source projects with a mentoring organisation, remotely.",
+    "deadline": null,
+    "url": "https://summerofcode.withgoogle.com/"
+  },
+  {
+    "id": 5,
+    "title": "Smart India Hackathon",
+    "type": "contest",
+    "organization": "Government of India",
+    "country": "India",
+    "city": "New Delhi",
+    "lat": 28.61,
+    "lng": 77.21,
+    "summary": "National hackathon where student teams solve real problem statements.",
+    "deadline": null,
+    "url": "https://www.sih.gov.in/"
+  },
+  {
+    "id": 6,
+    "title": "NASA International Space Apps Challenge",
+    "type": "contest",
+    "organization": "NASA",
+    "country": "USA",
+    "city": "Washington DC",
+    "lat": 38.90,
+    "lng": -77.04,
+    "summary": "Global hackathon using NASA open data to solve challenges.",
+    "deadline": null,
+    "url": "https://www.spaceappschallenge.org/"
+  },
+  {
+    "id": 7,
+    "title": "Kaggle Competitions",
+    "type": "contest",
+    "organization": "Kaggle",
+    "country": "USA",
+    "city": "San Francisco",
+    "lat": 37.77,
+    "lng": -122.42,
+    "summary": "Online machine learning and data science competitions.",
+    "deadline": null,
+    "url": "https://www.kaggle.com/competitions"
+  }
+]
