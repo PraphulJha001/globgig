@@ -5,43 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GlobGig</title>
 <style>
+  :root { --gold: #e6b450; --paper: #fbf3e0; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #05070d; color: #e8ecf3; font-family: -apple-system, system-ui, Segoe UI, sans-serif; overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: #0d1a17; color: #eef2ea; font-family: -apple-system, system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  h2, h3, .brand { font-family: Georgia, "Times New Roman", serif; }
   #globe { position: fixed; inset: 0; }
-  #topbar { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 12px; align-items: center; padding: 12px 18px; background: linear-gradient(#05070dcc, transparent); z-index: 5; flex-wrap: wrap; }
-  #topbar b { font-size: 20px; }
+  #topbar { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 10px; align-items: center; padding: 12px 18px; background: linear-gradient(#0d1a17ee, transparent); z-index: 5; flex-wrap: wrap; }
+  .brand { font-size: 22px; font-weight: 700; color: var(--gold); }
   .sarvam { font-size: 12px; background: #ff9f43; color: #1b1200; padding: 3px 9px; border-radius: 99px; font-weight: 600; }
-  #count { font-size: 13px; opacity: .8; }
-  button { cursor: pointer; border: 0; border-radius: 10px; padding: 9px 14px; font-size: 14px; background: #2d6cdf; color: #fff; }
-  button.ghost { background: #ffffff1c; }
+  #count { font-size: 13px; opacity: .85; }
+  button { cursor: pointer; border: 0; border-radius: 10px; padding: 9px 14px; font-size: 14px; background: var(--gold); color: #1b1400; font-weight: 600; }
+  button.ghost { background: #ffffff1f; color: #eef2ea; font-weight: 500; }
   button.big { padding: 14px 22px; font-size: 16px; }
-  #onboard { position: fixed; inset: 0; background: #05070dd9; display: flex; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+  #legend { position: fixed; left: 16px; bottom: 16px; z-index: 4; background: #0d1a17cc; border: 1px solid #ffffff26; border-radius: 12px; padding: 10px 14px; font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; max-width: 90vw; }
+  #hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 3; font-size: 12px; opacity: .6; pointer-events: none; text-align: center; }
+  @media (max-width: 700px) { #hint { display: none; } }
+  #onboard { position: fixed; inset: 0; background: #0d1a17e6; display: flex; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
   .hidden { display: none !important; }
-  .card { background: #111827; border: 1px solid #ffffff22; border-radius: 16px; padding: 26px; max-width: 560px; width: 100%; max-height: 90vh; overflow: auto; }
-  .card h2 { margin: 0 0 14px; }
+  .card { background: #14241f; border: 1px solid #ffffff26; border-radius: 16px; padding: 26px; max-width: 560px; width: 100%; max-height: 90vh; overflow: auto; }
+  .card h2 { margin: 0 0 14px; color: var(--gold); }
   .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
   .chip { padding: 8px 13px; border-radius: 99px; background: #ffffff14; cursor: pointer; font-size: 14px; border: 1px solid transparent; user-select: none; }
-  .chip.on { background: #2d6cdf; border-color: #7aa7ff; }
-  #panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #0f1626f2; border-left: 1px solid #ffffff22; padding: 22px; overflow: auto; z-index: 8; }
-  #panel h3 { margin: 6px 0; font-size: 20px; }
-  .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; color: #05070d; }
+  .chip.on { background: var(--gold); color: #1b1400; font-weight: 600; }
+  #panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #14241ff5; border-left: 1px solid #ffffff26; padding: 22px; overflow: auto; z-index: 8; }
+  #panel h3 { margin: 6px 0; font-size: 21px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #10201c; }
   .tag { display: inline-block; font-size: 12px; background: #ffffff14; padding: 3px 9px; border-radius: 99px; margin: 3px 4px 0 0; }
-  .match { margin: 12px 0; font-size: 18px; color: #7dff9a; }
-  .box { background: #ffffff0d; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; line-height: 1.5; }
-  select { padding: 9px; border-radius: 10px; background: #1b2640; color: #fff; border: 1px solid #ffffff22; }
-  a.link { display: inline-block; margin-top: 14px; background: #1fa971; color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; }
+  .match { margin: 12px 0; font-size: 18px; color: #8dffa8; }
+  .box { background: #ffffff0f; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+  select { padding: 9px; border-radius: 10px; background: #1f342d; color: #fff; border: 1px solid #ffffff26; }
+  a.link { display: inline-block; margin-top: 14px; background: #1fa971; color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; }
   .small { font-size: 12px; opacity: .65; margin-top: 6px; }
+
+  /* pins */
+  .pinbox { position: absolute; left: 0; top: 0; width: 38px; height: 38px; transform: translate(-50%, -50%); cursor: pointer; pointer-events: auto; }
+  .bubble { width: 38px; height: 38px; border-radius: 50%; background: var(--paper); border: 3px solid var(--c); display: flex; align-items: center; justify-content: center; font-size: 19px; animation: pulse 2.4s infinite; transition: transform .15s; }
+  .pinbox:hover .bubble { transform: scale(1.4); }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(var(--rgb), .65); }
+    70% { box-shadow: 0 0 0 16px rgba(var(--rgb), 0); }
+    100% { box-shadow: 0 0 0 0 rgba(var(--rgb), 0); }
+  }
+  .name { display: none; position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; background: #0d1a17dd; color: #fff; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--c); pointer-events: none; }
+  body.names .name { display: block; }
+  .hovercard { position: absolute; bottom: calc(100% + 14px); left: 50%; width: 220px; transform: translateX(-50%) scale(.9); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; background: var(--paper); color: #2b2417; border: 2px solid var(--c); border-radius: 12px; padding: 10px 12px; box-shadow: 0 8px 24px #0009; text-align: left; font-family: Georgia, serif; }
+  .pinbox:hover .hovercard { opacity: 1; transform: translateX(-50%) scale(1); }
+  .hc-type { display: inline-block; font-family: -apple-system, system-ui, sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 99px; color: #10201c; }
+  .hc-title { font-size: 14px; font-weight: 700; margin-top: 6px; line-height: 1.25; }
+  .hc-sub { font-size: 12px; opacity: .75; margin-top: 3px; }
+  .hc-match { font-size: 12px; color: #1d7a3b; font-weight: 700; margin-top: 4px; font-family: -apple-system, system-ui, sans-serif; }
+  .hc-go { font-size: 11px; margin-top: 6px; color: #8a5a00; font-family: -apple-system, system-ui, sans-serif; }
 </style>
 </head>
 <body>
 <div id="globe"></div>
 
 <div id="topbar">
-  <b>🌍 GlobGig</b>
+  <span class="brand">🎓 GlobGig</span>
   <span class="sarvam">Powered by Sarvam AI</span>
   <span id="count"></span>
+  <button class="ghost" id="namesBtn">Names: off</button>
+  <button class="ghost" id="themeBtn">🎨 Theme</button>
   <button class="ghost" id="reset">Change filters</button>
 </div>
+
+<div id="legend"></div>
+<div id="hint">Drag to rotate · Scroll to zoom · Hover a pin · Click to open</div>
 
 <div id="onboard"><div class="card" id="obcard"></div></div>
 <div id="panel" class="hidden"></div>
@@ -50,25 +79,92 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COLORS = { internship: '#4fc3f7', contest: '#ffb74d', workshop: '#81c784', course: '#ba68c8' };
-let meta = null, data = [];
-let state = { field: null, branches: [], interests: [] };
-
+const COLORS = { internship: '#4fc3f7', contest: '#ffb74d', workshop: '#81c784', course: '#ce93d8' };
+const ICONS = { internship: '🔬', contest: '🏆', workshop: '🛠️', course: '📚' };
+const hexToRgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 const short = t => { const w = t.split(' '); const s = w.slice(0, 3).join(' '); return w.length > 3 ? s + '…' : s; };
 
+const BASE = 'https://unpkg.com/three-globe/example/img/';
+const THEMES = [
+  { name: 'Campus Night', img: 'earth-dark.jpg', bg: '#0d1a17', sky: null, atm: '#e6b450' },
+  { name: 'Atlas', img: 'earth-day.jpg', bg: '#0e1726', sky: null, atm: '#8ec5ff' },
+  { name: 'Starry Blue', img: 'earth-blue-marble.jpg', bg: '#000011', sky: 'night-sky.png', atm: '#5aa9ff' }
+];
+let themeIdx = 0, meta = null, data = [], panelOpen = false, idleTimer = null;
+let state = { field: null, branches: [], interests: [] };
+
+$('legend').innerHTML = Object.keys(COLORS).map(k =>
+  '<span>' + ICONS[k] + ' ' + k[0].toUpperCase() + k.slice(1) + '</span>').join('');
+
+function makePin(d) {
+  const c = COLORS[d.type] || '#ffffff';
+  const el = document.createElement('div');
+  el.style.pointerEvents = 'auto';
+  el.style.transition = 'opacity .25s';
+  const matchLine = d.match == null ? '' : '<div class="hc-match">Match ' + d.match + '%</div>';
+  el.innerHTML =
+    '<div class="pinbox" style="--c:' + c + ';--rgb:' + hexToRgb(c).join(',') + '">' +
+      '<div class="bubble">' + (ICONS[d.type] || '📍') + '</div>' +
+      '<div class="name">' + esc(short(d.title)) + '</div>' +
+      '<div class="hovercard">' +
+        '<div class="hc-type" style="background:' + c + '">' + esc(d.type) + '</div>' +
+        '<div class="hc-title">' + esc(d.title) + '</div>' +
+        '<div class="hc-sub">' + esc(d.organization) + ' · ' + esc(d.city) + '</div>' +
+        matchLine +
+        '<div class="hc-go">Click to open →</div>' +
+      '</div>' +
+    '</div>';
+  el.addEventListener('click', () => openPanel(d));
+  el.addEventListener('mouseenter', () => { el.style.zIndex = 100; clearTimeout(idleTimer); ctl.autoRotate = false; });
+  el.addEventListener('mouseleave', () => { el.style.zIndex = ''; scheduleResume(1500); });
+  return el;
+}
+
 const globe = Globe()($('globe'))
-  .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
-  .backgroundImageUrl('https://unpkg.com/three-globe/example/img/night-sky.png')
-  .labelLat('lat').labelLng('lng')
-  .labelText(d => short(d.title))
-  .labelSize(0.7).labelDotRadius(0.45)
-  .labelColor(d => COLORS[d.type] || '#ffffff')
-  .labelAltitude(0.01)
-  .onLabelClick(openPanel);
-globe.controls().autoRotate = true;
-globe.controls().autoRotateSpeed = 0.5;
+  .atmosphereAltitude(0.2)
+  .htmlLat('lat').htmlLng('lng').htmlAltitude(0.02)
+  .htmlElement(makePin);
+if (globe.htmlTransitionDuration) globe.htmlTransitionDuration(400);
+if (globe.htmlElementVisibilityModifier) {
+  globe.htmlElementVisibilityModifier((el, isVisible) => {
+    el.style.opacity = isVisible ? 1 : 0;
+    el.style.pointerEvents = isVisible ? 'auto' : 'none';
+  });
+}
+
+function applyTheme(i) {
+  const t = THEMES[i];
+  globe.globeImageUrl(BASE + t.img)
+    .bumpImageUrl(BASE + 'earth-topology.png')
+    .backgroundImageUrl(t.sky ? BASE + t.sky : null)
+    .backgroundColor(t.bg)
+    .atmosphereColor(t.atm);
+  document.body.style.background = t.bg;
+  $('themeBtn').textContent = '🎨 ' + t.name;
+}
+applyTheme(0);
+
+const ctl = globe.controls();
+ctl.autoRotate = true;
+ctl.autoRotateSpeed = 0.12;
+ctl.minDistance = 130;
+ctl.maxDistance = 500;
+function scheduleResume(ms) {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => { if (!panelOpen) ctl.autoRotate = true; }, ms);
+}
+ctl.addEventListener('start', () => { ctl.autoRotate = false; clearTimeout(idleTimer); });
+ctl.addEventListener('end', () => scheduleResume(5000));
+globe.pointOfView({ lat: 20, lng: 78, altitude: 1.8 });
+
 function resize() { globe.width(window.innerWidth).height(window.innerHeight); }
 window.addEventListener('resize', resize); resize();
+
+$('themeBtn').onclick = () => { themeIdx = (themeIdx + 1) % THEMES.length; applyTheme(themeIdx); };
+$('namesBtn').onclick = () => {
+  document.body.classList.toggle('names');
+  $('namesBtn').textContent = 'Names: ' + (document.body.classList.contains('names') ? 'on' : 'off');
+};
 
 async function loadData() {
   const p = new URLSearchParams();
@@ -77,8 +173,11 @@ async function loadData() {
   state.interests.forEach(i => p.append('interest', i));
   const r = await fetch('/opportunities?' + p.toString());
   data = await r.json();
-  globe.labelsData(data);
+  globe.htmlElementsData(data);
   $('count').textContent = data.length ? data.length + ' opportunities' : 'No matches. Try Change filters.';
+  if (data.length && (state.branches.length || state.interests.length)) {
+    globe.pointOfView({ lat: data[0].lat, lng: data[0].lng, altitude: 1.9 }, 1500);
+  }
 }
 
 function el(tag, cls, text, onclick) {
@@ -131,8 +230,10 @@ function render(step) {
 }
 
 function openPanel(d) {
-  globe.controls().autoRotate = false;
-  globe.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.6 }, 1000);
+  panelOpen = true;
+  clearTimeout(idleTimer);
+  ctl.autoRotate = false;
+  globe.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.4 }, 1000);
   const p = $('panel'); p.classList.remove('hidden');
   const color = COLORS[d.type] || '#fff';
   const tags = (d.branches || []).concat(d.interests || []).map(t => '<span class="tag">' + esc(t) + '</span>').join('');
@@ -140,7 +241,7 @@ function openPanel(d) {
   const langs = meta.languages.map(l => '<option>' + esc(l) + '</option>').join('');
   p.innerHTML =
     '<button class="ghost" id="closeBtn">Close ✕</button>' +
-    '<div style="margin-top:14px"><span class="badge" style="background:' + color + '">' + esc(d.type) + '</span></div>' +
+    '<div style="margin-top:14px"><span class="badge" style="background:' + color + '">' + (ICONS[d.type] || '') + ' ' + esc(d.type) + '</span></div>' +
     '<h3>' + esc(d.title) + '</h3>' +
     '<div>' + esc(d.organization) + ' · ' + esc(d.city) + ', ' + esc(d.country) + '</div>' +
     match +
@@ -153,7 +254,7 @@ function openPanel(d) {
     '<div class="box hidden" id="trOut"></div>' +
     '<div class="small">AI features by Sarvam-105B and Sarvam Mayura</div>' +
     '<a class="link" target="_blank" rel="noopener" href="' + esc(d.url) + '">Open official page ↗</a>';
-  $('closeBtn').onclick = () => { p.classList.add('hidden'); globe.controls().autoRotate = true; };
+  $('closeBtn').onclick = () => { p.classList.add('hidden'); panelOpen = false; scheduleResume(1000); };
   $('whyBtn').onclick = async () => {
     const out = $('whyOut'); out.classList.remove('hidden'); out.textContent = 'Asking Sarvam…';
     try {
@@ -177,6 +278,7 @@ function openPanel(d) {
 $('reset').onclick = () => {
   state = { field: null, branches: [], interests: [] };
   $('panel').classList.add('hidden');
+  panelOpen = false;
   $('onboard').classList.remove('hidden');
   render(1);
 };

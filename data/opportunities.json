@@ -204,10 +204,10 @@
     "type": "course",
     "organization": "Electronics Club",
     "country": "India",
-    "city": "Guwahati",
-    "lat": 26.19,
-    "lng": 91.69,
-    "summary": "A free online course and competition that introduces embedded hardware through simulation, teamwork, and a final build. Registration is currently closed as of December 13, 2026.",
+    "city": "Online",
+    "lat": 20.5937,
+    "lng": 78.9629,
+    "summary": "A free online course and competition that introduces embedded hardware through simulation, teamwork, and a final build.",
     "deadline": "2026-12-13",
     "url": "https://electronicsclub.techboardiitg.co.in/events/embedded-101",
     "field": "STEM",
@@ -217,8 +217,7 @@
     ],
     "interests": [
       "IoT & Embedded",
-      "Robotics",
-      "AI & ML"
+      "Robotics"
     ]
   },
   {
@@ -240,6 +239,900 @@
     "interests": [
       "AI & ML",
       "Data Science"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "YUva VIgyani KAryakram (YUVIKA)",
+    "type": "workshop",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "country": "India",
+    "city": "Bengaluru",
+    "lat": 12.9716,
+    "lng": 77.5946,
+    "summary": "ISRO organizes a two-week residential Young Scientist Programme for high school students to impart basic knowledge on space technology, science, and applications through lectures, hands-on activities, and facility visits.",
+    "deadline": null,
+    "url": "https://www.isro.gov.in/YUVIKA.html",
+    "field": "STEM",
+    "branches": [],
+    "interests": [
+      "Space & Aerospace"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "TCS CodeVita Season 14",
+    "type": "contest",
+    "organization": "TCS",
+    "country": "India",
+    "city": "Mumbai",
+    "lat": 19.076,
+    "lng": 72.8777,
+    "summary": "TCS CodeVita Season 14 is a global programming competition for students pursuing graduation or post-graduation in science or engineering, offering prize money, global ranking, and an opportunity to attend the grand finale in India.",
+    "deadline": null,
+    "url": "https://www.tcscodevita.com/",
+    "field": "Non-STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "IIT Madras Degree Program in Data Science and Applications Qualifier",
+    "type": "course",
+    "organization": "IIT Madras",
+    "country": "India",
+    "city": "Chennai",
+    "lat": 13.0827,
+    "lng": 80.2707,
+    "summary": "This is a 4-year Bachelor of Science degree in Data Science and Applications offered by IIT Madras with flexible exit options and online pre-recorded and synchronous sessions. It covers machine learning, deep learning, programming, and business analytics, and applications for the January 2027 term are open with a deadline of January 29, 2027.",
+    "deadline": "2027-01-29",
+    "url": "https://study.iitm.ac.in/ds/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Business & Management"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Bengaluru Tech Summit 2026",
+    "type": "contest",
+    "organization": "Government of Karnataka / Vision Group on Information Technology & Electronics / various partners",
+    "country": "India",
+    "city": "Bengaluru",
+    "lat": 12.9716,
+    "lng": 77.5946,
+    "summary": "The Bengaluru Tech Summit 2026 is a three-day global technology event held at the Bangalore International Exhibition Centre focusing on AI, DeepTech, biotechnology, robotics, and sustainability. It includes startup showcases, investor engagements, and initiatives such as the TCS Rural IT Quiz and various awards competitions.",
+    "deadline": null,
+    "url": "https://bengalurutechsummit.com/",
+    "field": "Non-STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Biotech & Life Sciences",
+      "Business & Management"
+    ],
+    "interests": [
+      "AI & ML",
+      "Startups & Entrepreneurship",
+      "Open Source",
+      "Policy & Society"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "WISE Internship in IPR",
+    "type": "internship",
+    "organization": "Karnataka State Council for Science and Technology (KSCST)",
+    "country": "India",
+    "city": "Bengaluru",
+    "lat": 12.9716,
+    "lng": 77.5946,
+    "summary": "KSCST offers a WISE Internship in Intellectual Property Rights (IPR) for shortlisted candidates who have passed the online examination for the second batch.",
+    "deadline": null,
+    "url": "https://www.kscst.org.in/",
+    "field": "Non-STEM",
+    "branches": [
+      "Law & Policy"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "National Startup Awards",
+    "type": "contest",
+    "organization": "Startup India, DPIIT",
+    "country": "India",
+    "city": "New Delhi",
+    "lat": 28.6139,
+    "lng": 77.209,
+    "summary": "The National Startup Awards is a marquee initiative by Startup India and DPIIT to recognize exceptional startups across India for creating economic and societal impact, with winners and finalists receiving extensive growth support.",
+    "deadline": null,
+    "url": "https://www.startupindia.gov.in/",
+    "field": "STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Deep Learning",
+    "type": "course",
+    "organization": "IIT Ropar",
+    "country": "India",
+    "city": "Rupnagar",
+    "lat": 30.9894,
+    "lng": 76.5394,
+    "summary": "A 12-week NPTEL course covering deep learning architectures including feedforward, convolutional, recurrent, and attention networks, along with optimization algorithms for vision and NLP tasks.",
+    "deadline": "2026-07-27",
+    "url": "https://nptel.ac.in/courses/106106184",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Python for Data Science",
+    "type": "course",
+    "organization": "NPTEL / IIT Madras",
+    "country": "India",
+    "city": "Chennai",
+    "lat": 13.0827,
+    "lng": 80.2707,
+    "summary": "A 4-week undergraduate elective course that teaches participants how to use Python programming to solve data science problems, covering topics such as Spyder, NumPy, Pandas, and data visualization.",
+    "deadline": "2026-07-27",
+    "url": "https://nptel.ac.in/courses/106106212",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Chemical & Materials"
+    ],
+    "interests": [
+      "Data Science",
+      "AI & ML"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Microsoft Research India Internship and Research Fellowship",
+    "type": "internship",
+    "organization": "Microsoft Research India",
+    "country": "India",
+    "city": "Bengaluru",
+    "lat": 12.9716,
+    "lng": 77.5946,
+    "summary": "Microsoft Research India offers internships, research fellowships, and postdoctoral positions for emerging researchers and engineers interested in advancing computer science and artificial intelligence.",
+    "deadline": null,
+    "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "Open Source"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Introduction to Computer Science and Programming in Python",
+    "type": "course",
+    "organization": "Massachusetts Institute of Technology",
+    "country": "United States",
+    "city": "Cambridge",
+    "lat": 42.3601,
+    "lng": -71.0942,
+    "summary": "This undergraduate course introduces students with little or no programming experience to computer science using Python 3.5, covering algorithms, data structures, and problem-solving.",
+    "deadline": null,
+    "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science",
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Remote Rover Digital Twin (IAP)",
+    "type": "course",
+    "organization": "Beaver Works",
+    "country": "United States",
+    "city": "Cambridge",
+    "lat": 42.3736,
+    "lng": -71.1097,
+    "summary": "Students learn to apply autonomy and robotics concepts to a self-driving car, create a digital twin for virtual terrain navigation testing, and integrate sensor data to improve the model.",
+    "deadline": null,
+    "url": "https://beaverworks.ll.mit.edu/CMS/bw/bwsi",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Mechanical & Aerospace"
+    ],
+    "interests": [
+      "AI & ML",
+      "Robotics"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "MISTI Internships",
+    "type": "internship",
+    "organization": "MISTI",
+    "country": "United Kingdom",
+    "city": "United Kingdom",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "summary": "MISTI provides MIT students with global internship opportunities to work on impactful projects abroad, such as behavioral biometrics and AI-assisted medical analysis.",
+    "deadline": null,
+    "url": "https://misti.mit.edu/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "AI & ML",
+      "Healthcare & Biotech"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "CS229: Machine Learning",
+    "type": "course",
+    "organization": "Stanford University",
+    "country": "United States",
+    "city": "Stanford",
+    "lat": 37.4275,
+    "lng": -122.1697,
+    "summary": "This course offers a broad introduction to machine learning and statistical pattern recognition, covering supervised and unsupervised learning, learning theory, and reinforcement learning, along with recent applications in robotics, data mining, and bioinformatics.",
+    "deadline": null,
+    "url": "https://cs229.stanford.edu/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science",
+      "Robotics",
+      "Healthcare & Biotech"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "CS231n: Deep Learning for Computer Vision",
+    "type": "course",
+    "organization": "Stanford University",
+    "country": "United States",
+    "city": "Stanford",
+    "lat": 37.4275,
+    "lng": -122.1697,
+    "summary": "This 10-week Stanford course provides a deep dive into deep learning architectures with a focus on end-to-end models for visual recognition tasks such as image classification, localization, and detection, including hands-on implementation and a final project.",
+    "deadline": null,
+    "url": "https://cs231n.stanford.edu/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Yale Young Global Scholars (YYGS) Summer 2027 Residential Sessions",
+    "type": "course",
+    "organization": "Yale Young Global Scholars",
+    "country": "United States",
+    "city": "New Haven",
+    "lat": 41.3083,
+    "lng": -72.9279,
+    "summary": "YYGS offers residential, interdisciplinary two-week summer sessions for outstanding high school students at Yale University, covering topics such as science, technology, politics, law, economics, and global challenges.",
+    "deadline": null,
+    "url": "https://globalscholars.yale.edu/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management",
+      "Humanities & Social Sciences",
+      "Biotech & Life Sciences"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science",
+      "Startups & Entrepreneurship",
+      "Policy & Society"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Yale Writers' Workshop",
+    "type": "workshop",
+    "organization": "Yale",
+    "country": "United States",
+    "city": "New Haven",
+    "lat": 41.3082,
+    "lng": -72.9279,
+    "summary": "The Yale Writers' Workshop offers engaging workshops both on campus and online, welcoming writers of all ages and experience levels to hone their craft and unleash their creativity.",
+    "deadline": null,
+    "url": "https://summer.yale.edu/",
+    "field": "Non-STEM",
+    "branches": [
+      "Design & Arts"
+    ],
+    "interests": [
+      "Design & Creativity"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "LSE Summer School",
+    "type": "course",
+    "organization": "LSE (London School of Economics) in partnership with PKU (Peking University)",
+    "country": "United Kingdom",
+    "city": "London",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "summary": "A summer school program offered by LSE in Central London and in partnership with Peking University in Beijing, featuring English language study, literature, linguistics, and related degree courses.",
+    "deadline": null,
+    "url": "https://www.lse.ac.uk/study-at-lse/summer-schools",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "Policy & Society"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Masters in Management (MiM)",
+    "type": "course",
+    "organization": "London Business School",
+    "country": "United Kingdom",
+    "city": "London",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "summary": "A full-time Masters in Management programme designed for early-career professionals to build critical business knowledge and practical skills through an integrated learning journey.",
+    "deadline": null,
+    "url": "https://www.london.edu/masters-degrees/masters-in-management",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "NUS Overseas Colleges (NOC) Summer Programme",
+    "type": "course",
+    "organization": "NUSX",
+    "country": "Singapore",
+    "city": "Singapore",
+    "lat": 1.3521,
+    "lng": 103.8198,
+    "summary": "The NUS Overseas Colleges Summer Programme offers students overseas placements and campus programmes to help them develop into founders through global experiences.",
+    "deadline": null,
+    "url": "https://enterprise.nus.edu.sg/education-programmes/nus-overseas-colleges/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 31,
+    "title": "NSUCRYPTO Cryptography Olympiad",
+    "type": "contest",
+    "organization": "Novosibirsk State University",
+    "country": "Russia",
+    "city": "Novosibirsk",
+    "lat": 55.0138,
+    "lng": 82.8797,
+    "summary": "The Non-Stop University CRYPTO Olympiad is an annual cryptography competition held in Akademgorodok, Novosibirsk, drawing over 1,500 participants from dozens of countries.",
+    "deadline": null,
+    "url": "https://english.nsu.ru/",
+    "field": "Non-STEM",
+    "branches": [
+      "Biotech & Life Sciences"
+    ],
+    "interests": [
+      "AI & ML"
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Schwarzman Scholars",
+    "type": "course",
+    "organization": "Schwarzman Scholars",
+    "country": "China",
+    "city": "Beijing",
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "summary": "A one-year leadership program based in China designed to build cross-cultural leadership skills and deepen understanding of China's role in global affairs.",
+    "deadline": null,
+    "url": "https://www.schwarzmanscholars.org/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "Policy & Society"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Skoltech Photonics Winter School 2027",
+    "type": "workshop",
+    "organization": "Skoltech",
+    "country": "Russia",
+    "city": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173,
+    "summary": "A winter school focusing on photonics and related advanced topics, taking place from February 1–5, 2027. Applications are due by December 27, 2026.",
+    "deadline": "2026-12-27",
+    "url": "https://www.skoltech.ru/en",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Biotech & Life Sciences",
+      "Mechanical & Aerospace"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science",
+      "Space & Aerospace",
+      "Climate & Energy"
+    ]
+  },
+  {
+    "id": 34,
+    "title": "MITSUI & CO. SCHOLARSHIP PROGRAM FOR INDIA in 2027",
+    "type": "internship",
+    "organization": "MITSUI & CO.",
+    "country": "Japan",
+    "city": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503,
+    "summary": "MITSUI & CO. offers a scholarship program for Indian students to pursue studies in Japan starting in 2027.",
+    "deadline": null,
+    "url": "https://www.studyinjapan.go.jp/en/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Visiting Student Research Program (VSRP) Internship",
+    "type": "internship",
+    "organization": "KAUST",
+    "country": "Saudi Arabia",
+    "city": "Thuwal",
+    "lat": 22.3281,
+    "lng": 39.1044,
+    "summary": "KAUST offers 2-6 month internships for 3rd and 4th-year bachelor’s and master’s students in STEM, providing fully funded opportunities to work on faculty-led research projects in state-of-the-art facilities.",
+    "deadline": null,
+    "url": "https://vsrp.kaust.edu.sa/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Electronics & Electrical",
+      "Mechanical & Aerospace",
+      "Civil & Environmental",
+      "Chemical & Materials",
+      "Biotech & Life Sciences"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science",
+      "Healthcare & Biotech",
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Zayed Sustainability Prize 2026",
+    "type": "contest",
+    "organization": "Zayed Sustainability Prize",
+    "country": "United Arab Emirates",
+    "city": "Abu Dhabi",
+    "lat": 23.7134,
+    "lng": 53.5791,
+    "summary": "The Zayed Sustainability Prize is an annual global award that recognizes and supports innovative sustainability solutions across health, food, energy, water, and climate action sectors, with submissions open from January 2026 to June 2026.",
+    "deadline": "2026-06-01",
+    "url": "https://www.zayedsustainabilityprize.com/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "Climate & Energy",
+      "Healthcare & Biotech",
+      "Policy & Society"
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Mandela Rhodes Scholarship and Leadership Development Programme",
+    "type": "course",
+    "organization": "The Mandela Rhodes Foundation",
+    "country": "South Africa",
+    "city": "Cape Town",
+    "lat": -33.9249,
+    "lng": 18.4241,
+    "summary": "The Mandela Rhodes Foundation provides a prestigious postgraduate scholarship and leadership development programme for young African leaders, fostering personal growth and transformative impact across the continent.",
+    "deadline": null,
+    "url": "https://www.mandelarhodes.org/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management",
+      "Humanities & Social Sciences"
+    ],
+    "interests": [
+      "Policy & Society",
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 38,
+    "title": "Africa Prize for Engineering Innovation",
+    "type": "contest",
+    "organization": "Royal Academy of Engineering",
+    "country": "United Kingdom",
+    "city": "London",
+    "lat": 51.5073509,
+    "lng": -0.1277583,
+    "summary": "The Africa Prize for Engineering Innovation is a competition that awards commercialisation support and prize money to African innovators developing scalable engineering solutions to local challenges.",
+    "deadline": null,
+    "url": "https://africaprize.raeng.org.uk/",
+    "field": "Non-STEM",
+    "branches": [
+      "Mechanical & Aerospace",
+      "Chemical & Materials",
+      "Biotech & Life Sciences"
+    ],
+    "interests": [
+      "Climate & Energy",
+      "Healthcare & Biotech"
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Chevening Scholarship",
+    "type": "course",
+    "organization": "Chevening",
+    "country": "United Kingdom",
+    "city": "London",
+    "lat": 51.5073509,
+    "lng": -0.1277583,
+    "summary": "A fully-funded one-year master's degree program in the UK for outstanding emerging leaders from around the world, covering tuition, living expenses, and travel costs.",
+    "deadline": null,
+    "url": "https://www.chevening.org/scholarship/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship",
+      "Policy & Society"
+    ]
+  },
+  {
+    "id": 40,
+    "title": "The Rhodes Scholarship",
+    "type": "internship",
+    "organization": "Rhodes Trust",
+    "country": "United Kingdom",
+    "city": "Oxford",
+    "lat": 51.757,
+    "lng": -1.2574,
+    "summary": "The Rhodes Scholarship is a fully-funded postgraduate award enabling talented individuals worldwide to study full-time at the University of Oxford, covering course fees, an annual stipend, visa fees, and travel. Applications for 2028 entry are currently closed, with a mailing list available for future notifications.",
+    "deadline": null,
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management",
+      "Humanities & Social Sciences",
+      "Design & Arts"
+    ],
+    "interests": [
+      "Policy & Society"
+    ]
+  },
+  {
+    "id": 41,
+    "title": "CERN Summer Student Programme",
+    "type": "internship",
+    "organization": "CERN",
+    "country": "Switzerland",
+    "city": "Geneva",
+    "lat": 46.2044,
+    "lng": 6.1432,
+    "summary": "CERN offers an internship for bachelor's and master's students in physics, computing, engineering, and maths to work on research experiments in Geneva, including lectures, accelerator visits, and a poster session.",
+    "deadline": "2025-01-31",
+    "url": "https://home.cern/summer-student-programme",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Electronics & Electrical",
+      "Mechanical & Aerospace"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science",
+      "Space & Aerospace",
+      "Healthcare & Biotech"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "NASA Internship Programs",
+    "type": "internship",
+    "organization": "NASA",
+    "country": "United States",
+    "city": "Washington",
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "summary": "NASA offers students challenging projects and on-the-job experiences through its major internship programs, building technical skills and career readiness.",
+    "deadline": null,
+    "url": "https://intern.nasa.gov/",
+    "field": "Non-STEM",
+    "branches": [
+      "Mechanical & Aerospace",
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "Space & Aerospace",
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "Foreign Fulbright Program",
+    "type": "internship",
+    "organization": "Foreign Fulbright Program",
+    "country": "United States",
+    "city": "Washington",
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "summary": "The Foreign Fulbright Program offers international student and teaching assistant grants to study and conduct research in the United States, along with hosting opportunities for U.S. institutions and support for current and returning scholars.",
+    "deadline": null,
+    "url": "https://foreign.fulbrightonline.org/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management",
+      "Humanities & Social Sciences"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship",
+      "Policy & Society"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Swedish Institute Scholarships",
+    "type": "course",
+    "organization": "Swedish Institute",
+    "country": "Sweden",
+    "city": "Stockholm",
+    "lat": 59.3293,
+    "lng": 18.0686,
+    "summary": "The Swedish Institute offers fully funded master's-level scholarships in Sweden for ambitious professionals and pioneering women in STEM, covering academic development and long-lasting professional networks.",
+    "deadline": null,
+    "url": "https://si.se/en/apply/scholarships/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Mechanical & Aerospace",
+      "Biotech & Life Sciences"
+    ],
+    "interests": [
+      "AI & ML",
+      "Healthcare & Biotech",
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "NL Scholarship",
+    "type": "internship",
+    "organization": "Dutch Ministry of Education, Culture and Science and participating Dutch research universities and universities of applied sciences",
+    "country": "Netherlands",
+    "city": "Amsterdam",
+    "lat": 52.3676,
+    "lng": 4.9041,
+    "summary": "The NL Scholarship provides €5,000 to non-EEA international students pursuing a full-time bachelor's or master's degree at participating Dutch higher education institutions for the 2027-2028 academic year.",
+    "deadline": null,
+    "url": "https://www.studyinnl.org/finances/holland-scholarship",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management",
+      "Humanities & Social Sciences",
+      "Design & Arts"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 46,
+    "title": "Vanier Canada Graduate Scholarships",
+    "type": "internship",
+    "organization": "Canadian institutions",
+    "country": "Canada",
+    "city": "Ottawa",
+    "lat": 45.4215,
+    "lng": -75.6972,
+    "summary": "The Vanier Canada Graduate Scholarships provide funding for highly qualified doctoral students at Canadian institutions, emphasizing academic excellence, research potential, and leadership. Applications are currently closed, and interested candidates should refer to the Canada Graduate Research Scholarship - Doctoral program for the new harmonized program.",
+    "deadline": null,
+    "url": "https://vanier.gc.ca/en/home-accueil.html",
+    "field": "Non-STEM",
+    "branches": [
+      "Biotech & Life Sciences",
+      "Chemical & Materials",
+      "Civil & Environmental",
+      "Computer Science & IT",
+      "Mechanical & Aerospace",
+      "Business & Management",
+      "Humanities & Social Sciences"
+    ],
+    "interests": [
+      "Healthcare & Biotech",
+      "Climate & Energy",
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 47,
+    "title": "MLH Fellowship",
+    "type": "internship",
+    "organization": "Major League Hacking",
+    "country": "United States",
+    "city": "Remote",
+    "lat": 39.8283,
+    "lng": -98.5795,
+    "summary": "MLH offers fully remote, 12-week fellowship tracks as an internship alternative where participants collaborate on real open source projects and earn a stipend.",
+    "deadline": null,
+    "url": "https://mlh.io/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "Open Source",
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "Imagine Cup - Startups Competition",
+    "type": "contest",
+    "organization": "Microsoft",
+    "country": "United States",
+    "city": "Redmond",
+    "lat": 47.6706,
+    "lng": -122.1208,
+    "summary": "The Imagine Cup is a global startup competition organized by Microsoft for Startups, where student and early-stage ventures compete across multiple categories for cash prizes, startup credits, and enterprise access. Applications close on February 28, 2027, and the final event will feature the top three finalists presenting at the Imagine Cup World Championship.",
+    "deadline": "2027-02-28",
+    "url": "https://imaginecup.microsoft.com/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship",
+      "AI & ML"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Formula Student Germany 2027 International Design Competition",
+    "type": "contest",
+    "organization": "Formula Student Germany",
+    "country": "Germany",
+    "city": "Hockenheim",
+    "lat": 49.4803,
+    "lng": 8.5973,
+    "summary": "Formula Student Germany 2027 is an international design competition where student teams develop and race formula-style vehicles, featuring new CO₂ analysis in cost and manufacturing alongside traditional engineering challenges.",
+    "deadline": "2026-12-22",
+    "url": "https://www.formulastudent.de/",
+    "field": "Non-STEM",
+    "branches": [
+      "Mechanical & Aerospace"
+    ],
+    "interests": [
+      "AI & ML",
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 50,
+    "title": "Practical Deep Learning for Coders part 2: Deep Learning Foundations to Stable Diffusion",
+    "type": "course",
+    "organization": "fast.ai",
+    "country": "Australia",
+    "city": "Brisbane",
+    "lat": -27.4698,
+    "lng": 153.0251,
+    "summary": "A free, self-paced video course teaching practical deep learning and machine learning applications using PyTorch, fastai, and Hugging Face, designed for students with some coding experience.",
+    "deadline": null,
+    "url": "https://course.fast.ai/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science"
+    ]
+  },
+  {
+    "id": 51,
+    "title": "Building AI Assistants with On-Device Memory",
+    "type": "course",
+    "organization": "DeepLearning.AI",
+    "country": "United States",
+    "city": "San Francisco",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "summary": "This intermediate short course teaches learners to build an on-device memory system that stores experiences as vectors across text, voice, and images, and retrieves them by meaning to help an AI assistant recognize new objects.",
+    "deadline": null,
+    "url": "https://www.deeplearning.ai/courses/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "IoT & Embedded"
+    ]
+  },
+  {
+    "id": 52,
+    "title": "Startup School",
+    "type": "course",
+    "organization": "Y Combinator",
+    "country": "United States",
+    "city": "San Francisco",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "summary": "Startup School is a free online course designed to help early-stage founders build and scale their startups, featuring instruction from Y Combinator partners and industry leaders. It includes modules on planning an MVP, funding, launching, team leadership, and YC application, along with co-founder matching and progress tracking tools.",
+    "deadline": null,
+    "url": "https://www.startupschool.org/",
+    "field": "Non-STEM",
+    "branches": [
+      "Business & Management"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship"
     ]
   }
 ]
