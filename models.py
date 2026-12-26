@@ -1,6 +1,6 @@
 from enum import Enum
-from typing import Optional
-from pydantic import BaseModel
+from typing import List, Optional
+from pydantic import BaseModel, Field
 
 
 class OppType(str, Enum):
@@ -20,5 +20,8 @@ class Opportunity(BaseModel):
     lat: float
     lng: float
     summary: str
-    deadline: Optional[str] = None  # "YYYY-MM-DD" or None if unknown
+    deadline: Optional[str] = None
     url: str
+    field: Optional[str] = None
+    branches: List[str] = Field(default_factory=list)
+    interests: List[str] = Field(default_factory=list)

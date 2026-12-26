@@ -7,10 +7,22 @@
     "country": "Canada",
     "city": "Ottawa",
     "lat": 45.42,
-    "lng": -75.70,
+    "lng": -75.7,
     "summary": "Research internship at Canadian universities for international undergraduates.",
     "deadline": null,
-    "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/"
+    "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Electronics & Electrical",
+      "Mechanical & Aerospace"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science",
+      "Robotics",
+      "Startups & Entrepreneurship"
+    ]
   },
   {
     "id": 2,
@@ -20,10 +32,21 @@
     "country": "Germany",
     "city": "Bonn",
     "lat": 50.73,
-    "lng": 7.10,
+    "lng": 7.1,
     "summary": "Summer research internships in Germany for undergraduates in science and engineering.",
     "deadline": null,
-    "url": "https://www.daad.de/rise/en/"
+    "url": "https://www.daad.de/rise/en/",
+    "field": "STEM",
+    "branches": [
+      "Electronics & Electrical",
+      "Mechanical & Aerospace",
+      "Chemical & Materials"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science",
+      "Robotics"
+    ]
   },
   {
     "id": 3,
@@ -36,7 +59,14 @@
     "lng": 6.05,
     "summary": "Summer programme on computing and data science projects at CERN.",
     "deadline": null,
-    "url": "https://openlab.cern/summer-student-programme"
+    "url": "https://openlab.cern/summer-student-programme",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "Data Science"
+    ]
   },
   {
     "id": 4,
@@ -49,7 +79,14 @@
     "lng": -122.08,
     "summary": "Work on open-source projects with a mentoring organisation, remotely.",
     "deadline": null,
-    "url": "https://summerofcode.withgoogle.com/"
+    "url": "https://summerofcode.withgoogle.com/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "Open Source"
+    ]
   },
   {
     "id": 5,
@@ -62,7 +99,17 @@
     "lng": 77.21,
     "summary": "National hackathon where student teams solve real problem statements.",
     "deadline": null,
-    "url": "https://www.sih.gov.in/"
+    "url": "https://www.sih.gov.in/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Electronics & Electrical",
+      "Mechanical & Aerospace"
+    ],
+    "interests": [
+      "Startups & Entrepreneurship",
+      "AI & ML"
+    ]
   },
   {
     "id": 6,
@@ -71,11 +118,22 @@
     "organization": "NASA",
     "country": "USA",
     "city": "Washington DC",
-    "lat": 38.90,
+    "lat": 38.9,
     "lng": -77.04,
     "summary": "Global hackathon using NASA open data to solve challenges.",
     "deadline": null,
-    "url": "https://www.spaceappschallenge.org/"
+    "url": "https://www.spaceappschallenge.org/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT",
+      "Mechanical & Aerospace"
+    ],
+    "interests": [
+      "Space & Aerospace",
+      "Data Science",
+      "Open Source",
+      "Startups & Entrepreneurship"
+    ]
   },
   {
     "id": 7,
@@ -88,6 +146,100 @@
     "lng": -122.42,
     "summary": "Online machine learning and data science competitions.",
     "deadline": null,
-    "url": "https://www.kaggle.com/competitions"
+    "url": "https://www.kaggle.com/competitions",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "IEEEXtreme 20.0",
+    "type": "contest",
+    "organization": "IEEE",
+    "country": "United States",
+    "city": "New York",
+    "lat": 40.7128,
+    "lng": -74.006,
+    "summary": "IEEE hosts IEEEXtreme 20.0, a 24-hour global programming competition for teams of IEEE Student members to solve competitive coding problems. Participants must hold IEEE Student Membership and can practice in advance through the official community.",
+    "deadline": "2026-10-31",
+    "url": "https://ieeextreme.org/",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science",
+      "Startups & Entrepreneurship"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "CS50's Introduction to Computer Science",
+    "type": "course",
+    "organization": "Harvard University",
+    "country": "United States",
+    "city": "Cambridge",
+    "lat": 42.3736,
+    "lng": -71.1097,
+    "summary": "A self-paced introductory course covering algorithms, data structures, and programming in C, Python, SQL, and web technologies, offered through HarvardX on edX.",
+    "deadline": null,
+    "url": "https://www.edx.org/learn/computer-science/harvard-university-cs50-s-introduction-to-computer-science",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Embedded 101",
+    "type": "course",
+    "organization": "Electronics Club",
+    "country": "India",
+    "city": "Guwahati",
+    "lat": 26.19,
+    "lng": 91.69,
+    "summary": "A free online course and competition that introduces embedded hardware through simulation, teamwork, and a final build. Registration is currently closed as of December 13, 2026.",
+    "deadline": "2026-12-13",
+    "url": "https://electronicsclub.techboardiitg.co.in/events/embedded-101",
+    "field": "STEM",
+    "branches": [
+      "Electronics & Electrical",
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "IoT & Embedded",
+      "Robotics",
+      "AI & ML"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Introduction to Machine Learning",
+    "type": "course",
+    "organization": "NPTEL / IIT Madras",
+    "country": "India",
+    "city": "Chennai",
+    "lat": 13.0827,
+    "lng": 80.2707,
+    "summary": "A 12-week introductory machine learning course covering statistical decision theory, regression, classification, neural networks, and reinforcement learning, designed for senior undergraduate and postgraduate students.",
+    "deadline": "2027-01-25",
+    "url": "https://nptel.ac.in/courses/106106139?semester=jan2027",
+    "field": "STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "Data Science"
+    ]
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "https://ieeextreme.org": {
+    "hash": "9f9dc3f0393516970787997c6677800a5fd60b3f142c1e9bc2de012b764592a7",
+    "checked": "2026-12-26T12:30:01.251625+00:00"
+  },
+  "https://www.edx.org/learn/computer-science/harvard-university-cs50-s-introduction-to-computer-science": {
+    "hash": "865f3cd020af518799be29ef20019df7c2ea27da298e34bd0e69b8c396516713",
+    "checked": "2026-12-26T12:38:08.166038+00:00"
+  },
+  "https://electronicsclub.techboardiitg.co.in/events/embedded-101": {
+    "hash": "0a215ab51c3075328be04d95aa55eec06503213dcd9ee991692af74764e9a2d9",
+    "checked": "2026-12-26T12:38:12.874149+00:00"
+  },
+  "https://nptel.ac.in/courses/106106139?semester=jan2027": {
+    "hash": "eb63064f9f8b3c45e594656f117ca57924324e4484d714a2bf259d01942f1390",
+    "checked": "2026-12-26T12:38:15.029997+00:00"
+  }
+}
