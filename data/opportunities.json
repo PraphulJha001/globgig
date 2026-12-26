@@ -73,7 +73,7 @@
     "title": "Google Summer of Code",
     "type": "contest",
     "organization": "Google",
-    "country": "USA",
+    "country": "United States",
     "city": "Mountain View",
     "lat": 37.39,
     "lng": -122.08,
@@ -116,7 +116,7 @@
     "title": "NASA International Space Apps Challenge",
     "type": "contest",
     "organization": "NASA",
-    "country": "USA",
+    "country": "United States",
     "city": "Washington DC",
     "lat": 38.9,
     "lng": -77.04,
@@ -140,7 +140,7 @@
     "title": "Kaggle Competitions",
     "type": "contest",
     "organization": "Kaggle",
-    "country": "USA",
+    "country": "United States",
     "city": "San Francisco",
     "lat": 37.77,
     "lng": -122.42,
@@ -207,7 +207,7 @@
     "city": "Online",
     "lat": 20.5937,
     "lng": 78.9629,
-    "summary": "A free online course and competition that introduces embedded hardware through simulation, teamwork, and a final build.",
+    "summary": "A free online course and competition that introduces embedded hardware through simulation, teamwork, and a final build. Registration is now closed.",
     "deadline": "2026-12-13",
     "url": "https://electronicsclub.techboardiitg.co.in/events/embedded-101",
     "field": "STEM",
@@ -478,10 +478,10 @@
     "title": "MISTI Internships",
     "type": "internship",
     "organization": "MISTI",
-    "country": "United Kingdom",
-    "city": "United Kingdom",
-    "lat": 51.5074,
-    "lng": -0.1278,
+    "country": "United States",
+    "city": "Cambridge",
+    "lat": 42.36,
+    "lng": -71.09,
     "summary": "MISTI provides MIT students with global internship opportunities to work on impactful projects abroad, such as behavioral biometrics and AI-assisted medical analysis.",
     "deadline": null,
     "url": "https://misti.mit.edu/",
@@ -650,9 +650,9 @@
     "organization": "Novosibirsk State University",
     "country": "Russia",
     "city": "Novosibirsk",
-    "lat": 55.0138,
-    "lng": 82.8797,
-    "summary": "The Non-Stop University CRYPTO Olympiad is an annual cryptography competition held in Akademgorodok, Novosibirsk, drawing over 1,500 participants from dozens of countries.",
+    "lat": 55.0084,
+    "lng": 82.8671,
+    "summary": "The Non-Stop University CRYPTO Olympiad is an annual cryptography competition held in Akademgorodok, Novosibirsk, that attracts over 1,500 participants from dozens of countries.",
     "deadline": null,
     "url": "https://english.nsu.ru/",
     "field": "Non-STEM",
@@ -666,21 +666,25 @@
   {
     "id": 32,
     "title": "Schwarzman Scholars",
-    "type": "course",
+    "type": "internship",
     "organization": "Schwarzman Scholars",
     "country": "China",
     "city": "Beijing",
     "lat": 39.9042,
     "lng": 116.4074,
-    "summary": "A one-year leadership program based in China designed to build cross-cultural leadership skills and deepen understanding of China's role in global affairs.",
+    "summary": "A one-year leadership program based in China for prospective global leaders to deepen their understanding of China's role in global affairs and build cross-cultural leadership skills.",
     "deadline": null,
     "url": "https://www.schwarzmanscholars.org/",
     "field": "Non-STEM",
     "branches": [
-      "Business & Management"
+      "Business & Management",
+      "Humanities & Social Sciences"
     ],
     "interests": [
-      "Policy & Society"
+      "Policy & Society",
+      "Startups & Entrepreneurship",
+      "AI & ML",
+      "Data Science"
     ]
   },
   {
@@ -692,20 +696,20 @@
     "city": "Moscow",
     "lat": 55.7558,
     "lng": 37.6173,
-    "summary": "A winter school focusing on photonics and related advanced topics, taking place from February 1–5, 2027. Applications are due by December 27, 2026.",
+    "summary": "A winter school focusing on photonics held in February 2027, with applications due by December 27.",
     "deadline": "2026-12-27",
     "url": "https://www.skoltech.ru/en",
     "field": "STEM",
     "branches": [
       "Computer Science & IT",
-      "Biotech & Life Sciences",
+      "Electronics & Electrical",
       "Mechanical & Aerospace"
     ],
     "interests": [
       "AI & ML",
       "Data Science",
-      "Space & Aerospace",
-      "Climate & Energy"
+      "Robotics",
+      "Space & Aerospace"
     ]
   },
   {
@@ -1096,14 +1100,14 @@
   },
   {
     "id": 51,
-    "title": "Building AI Assistants with On-Device Memory",
+    "title": "AI Prompting for Everyone",
     "type": "course",
     "organization": "DeepLearning.AI",
     "country": "United States",
     "city": "San Francisco",
     "lat": 37.7749,
     "lng": -122.4194,
-    "summary": "This intermediate short course teaches learners to build an on-device memory system that stores experiences as vectors across text, voice, and images, and retrieves them by meaning to help an AI assistant recognize new objects.",
+    "summary": "This beginner-friendly course teaches foundational prompting skills to help users effectively interact with modern AI models and build useful applications.",
     "deadline": null,
     "url": "https://www.deeplearning.ai/courses/",
     "field": "STEM",
@@ -1111,8 +1115,7 @@
       "Computer Science & IT"
     ],
     "interests": [
-      "AI & ML",
-      "IoT & Embedded"
+      "AI & ML"
     ]
   },
   {
