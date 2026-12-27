@@ -1137,5 +1137,28 @@
     "interests": [
       "Startups & Entrepreneurship"
     ]
+  },
+  {
+    "id": 53,
+    "title": "Free Web Development Crash Course",
+    "type": "course",
+    "organization": "Jobaaj Learnings",
+    "country": "India",
+    "city": "India",
+    "lat": 20.5937,
+    "lng": 78.9629,
+    "summary": "A free, lifetime-access web development crash course covering HTML, CSS, and JavaScript basics, responsive design, and practice projects for students and freshers.",
+    "deadline": null,
+    "url": "https://www.jobaajlearnings.com/crash-course/web-development?spredirect=1&slug=project-data-analysis-solve-real-business-problem",
+    "field": "Non-STEM",
+    "branches": [
+      "Computer Science & IT"
+    ],
+    "interests": [
+      "AI & ML",
+      "Design & Creativity"
+    ],
+    "trust": 80,
+    "community": true
   }
 ]

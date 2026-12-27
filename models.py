@@ -25,3 +25,5 @@ class Opportunity(BaseModel):
     field: Optional[str] = None
     branches: List[str] = Field(default_factory=list)
     interests: List[str] = Field(default_factory=list)
+    trust: Optional[int] = None
+    community: bool = False

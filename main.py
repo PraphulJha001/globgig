@@ -341,3 +341,64 @@ def voice_search(audio: UploadFile = File(...)):
     except Exception as e:
         raise HTTPException(status_code=502, detail="Sarvam voice failed: " + str(e))
     return {"transcript": transcript, "language": lang, "filters": filters}
+
+
+import os
+import time
+from fastapi import Request, Form
+from trust import run_submission, load_subs, decide_submission
+
+_rate = {}
+
+
+@app.post("/submit")
+def submit(request: Request, url: str = Form(""), text: str = Form(""), file: Optional[UploadFile] = File(None)):
+    ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    recent = [t for t in _rate.get(ip, []) if now - t < 3600]
+    if len(recent) >= 6:
+        raise HTTPException(status_code=429, detail="Too many submissions. Please try again later.")
+    recent.append(now)
+    _rate[ip] = recent
+    fbytes, fname, fmime = None, "", ""
+    if file is not None and file.filename:
+        fbytes = file.file.read(8000001)
+        if len(fbytes) > 8000000:
+            raise HTTPException(status_code=413, detail="File too large (8 MB max)")
+        fname, fmime = file.filename, file.content_type or ""
+    try:
+        return run_submission(url.strip(), text.strip(), fbytes, fname, fmime)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except BudgetExceeded as e:
+        raise HTTPException(status_code=429, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=502, detail="Check failed: " + str(e))
+
+
+def _admin_ok(key):
+    k = os.getenv("ADMIN_KEY", "")
+    return bool(k) and key == k
+
+
+@app.get("/admin/submissions")
+def admin_list(key: str = ""):
+    if not _admin_ok(key):
+        raise HTTPException(status_code=403, detail="Wrong or missing admin key")
+    return [s for s in load_subs() if s["status"] == "pending"]
+
+
+class DecideRequest(BaseModel):
+    key: str
+    id: str
+    action: str
+
+
+@app.post("/admin/decide")
+def admin_decide(req: DecideRequest):
+    if not _admin_ok(req.key):
+        raise HTTPException(status_code=403, detail="Wrong or missing admin key")
+    try:
+        return decide_submission(req.id, req.action)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))

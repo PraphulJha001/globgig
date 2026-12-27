@@ -3,3 +3,4 @@ venv/
 __pycache__/.vscode/
 __pycache__/
 data/usage.json
+data/submissions.json
