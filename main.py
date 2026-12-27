@@ -294,3 +294,50 @@ def recommend(req: RecommendRequest):
     if not fallback:
         _rec_cache[key] = result
     return result
+
+
+from fastapi import UploadFile, File
+from sarvam_tools import transcribe_audio, voice_to_filters, speak_text
+
+_tts_cache = {}
+
+
+class SpeakRequest(BaseModel):
+    text: str
+    language: str = "English"
+
+
+@app.post("/speak")
+def speak(req: SpeakRequest):
+    code = "en-IN" if req.language == "English" else LANGS.get(req.language)
+    if not code:
+        raise HTTPException(status_code=400, detail="Unsupported language")
+    text = req.text.strip()[:1200]
+    if not text:
+        raise HTTPException(status_code=400, detail="Nothing to read")
+    key = (text, code)
+    if key not in _tts_cache:
+        try:
+            _tts_cache[key] = speak_text(text, code)
+        except BudgetExceeded as e:
+            raise HTTPException(status_code=429, detail=str(e))
+        except Exception as e:
+            raise HTTPException(status_code=502, detail="Sarvam speech failed: " + str(e))
+    return {"audio_b64": _tts_cache[key], "mime": "audio/wav"}
+
+
+@app.post("/voice/search")
+def voice_search(audio: UploadFile = File(...)):
+    data = audio.file.read()
+    if len(data) < 800:
+        raise HTTPException(status_code=400, detail="Recording too short. Try again.")
+    try:
+        transcript, lang = transcribe_audio(data, audio.filename or "voice.webm")
+        if not transcript:
+            return {"transcript": "", "language": lang, "filters": None}
+        filters = voice_to_filters(transcript)
+    except BudgetExceeded as e:
+        raise HTTPException(status_code=429, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=502, detail="Sarvam voice failed: " + str(e))
+    return {"transcript": transcript, "language": lang, "filters": filters}
