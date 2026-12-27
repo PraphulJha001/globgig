@@ -168,3 +168,129 @@ from usage import summary as usage_summary
 @app.get("/usage")
 def usage():
     return usage_summary()
+
+
+from extractor import _parse_json
+from sarvam_chat import chat as sarvam_chat_call
+from usage import BudgetExceeded
+
+_rec_cache = {}
+
+
+class Profile(BaseModel):
+    name: str = ""
+    country: str = ""
+    city: str = ""
+    college: str = ""
+    year: str = ""
+    field: str = ""
+    branches: List[str] = []
+    interests: List[str] = []
+    looking_for: List[str] = []
+    language: str = "English"
+
+
+class RecommendRequest(BaseModel):
+    profile: Profile
+
+
+def _fit_score(o, p):
+    s = 0
+    if p.field and (o.field or "") == p.field:
+        s += 2
+    s += 3 * len(set(p.branches) & set(o.branches))
+    s += 2 * len(set(p.interests) & set(o.interests))
+    if p.looking_for and o.type.value in [x.lower() for x in p.looking_for]:
+        s += 2
+    if p.country and o.country.lower() == p.country.lower():
+        s += 1
+    return s
+
+
+@app.post("/recommend")
+def recommend(req: RecommendRequest):
+    p = req.profile
+    key = json.dumps(p.model_dump(), sort_keys=True)
+    if key in _rec_cache:
+        return _rec_cache[key]
+
+    items = load_items()
+    ranked = sorted(items, key=lambda o: _fit_score(o, p), reverse=True)[:15]
+    by_id = {o.id: o for o in ranked}
+    candidates = [
+        {
+            "id": o.id,
+            "title": o.title,
+            "type": o.type.value,
+            "organization": o.organization,
+            "where": o.city + ", " + o.country,
+            "about": o.summary[:160],
+            "tags": o.branches + o.interests,
+        }
+        for o in ranked
+    ]
+
+    lang_note = ""
+    if p.language and p.language != "English":
+        lang_note = " Write every reason in " + p.language + "."
+    system = (
+        "You are a friendly study and career advisor helping a student find opportunities. "
+        "Return ONLY one JSON object, with no explanation and no markdown fences, in this shape: "
+        '{"picks": [{"id": 1, "reason": "..."}]}. '
+        "Choose the 5 best opportunities (fewer if fewer fit) ONLY from the candidate list, best first. "
+        "Each reason is one sentence of at most 25 words, specific to this student." + lang_note
+    )
+    user = (
+        "Student: country " + (p.country or "not given") + "; year " + (p.year or "not given")
+        + "; studying " + (p.field or "any field") + " (" + (", ".join(p.branches) or "any branch") + ")"
+        + "; interests: " + (", ".join(p.interests) or "open")
+        + "; looking for: " + (", ".join(p.looking_for) or "anything")
+        + ".\nCandidates: " + json.dumps(candidates, ensure_ascii=False)
+    )
+
+    picks = []
+    try:
+        for _ in range(2):
+            resp = sarvam_chat_call(
+                [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                temperature=0.3,
+                max_tokens=3000,
+                purpose="recommend",
+            )
+            content = resp.choices[0].message.content or ""
+            if not content:
+                continue
+            try:
+                parsed = _parse_json(content)
+            except Exception:
+                continue
+            seen = set()
+            for pk in parsed.get("picks", []):
+                try:
+                    oid = int(pk.get("id"))
+                except Exception:
+                    continue
+                if oid in by_id and oid not in seen:
+                    seen.add(oid)
+                    item = by_id[oid].model_dump(mode="json")
+                    item["match"] = match_score(by_id[oid], p.branches, p.interests)
+                    picks.append({"opportunity": item, "reason": str(pk.get("reason", ""))})
+            if picks:
+                break
+    except BudgetExceeded as e:
+        raise HTTPException(status_code=429, detail=str(e))
+    except Exception:
+        picks = []
+
+    fallback = False
+    if not picks:
+        fallback = True
+        for o in ranked[:5]:
+            item = o.model_dump(mode="json")
+            item["match"] = match_score(o, p.branches, p.interests)
+            picks.append({"opportunity": item, "reason": "A close match for your branch, interests and preferences."})
+
+    result = {"picks": picks, "fallback": fallback}
+    if not fallback:
+        _rec_cache[key] = result
+    return result

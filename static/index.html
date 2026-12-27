@@ -10,37 +10,54 @@
   html, body { margin: 0; height: 100%; background: #0d1a17; color: #eef2ea; font-family: -apple-system, system-ui, "Segoe UI", sans-serif; overflow: hidden; }
   h2, h3, .brand { font-family: Georgia, "Times New Roman", serif; }
   #globe { position: fixed; inset: 0; }
-  #topbar { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 10px; align-items: center; padding: 12px 18px; background: linear-gradient(#0d1a17ee, transparent); z-index: 5; flex-wrap: wrap; }
+  #topbar { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: linear-gradient(#0d1a17ee, transparent); z-index: 5; flex-wrap: wrap; }
   .brand { font-size: 22px; font-weight: 700; color: var(--gold); }
   .sarvam { font-size: 12px; background: #ff9f43; color: #1b1200; padding: 3px 9px; border-radius: 99px; font-weight: 600; }
   #count { font-size: 13px; opacity: .85; }
   button { cursor: pointer; border: 0; border-radius: 10px; padding: 9px 14px; font-size: 14px; background: var(--gold); color: #1b1400; font-weight: 600; }
   button.ghost { background: #ffffff1f; color: #eef2ea; font-weight: 500; }
   button.big { padding: 14px 22px; font-size: 16px; }
+  button.st.on { background: var(--gold); color: #1b1400; font-weight: 700; }
   #legend { position: fixed; left: 16px; bottom: 16px; z-index: 4; background: #0d1a17cc; border: 1px solid #ffffff26; border-radius: 12px; padding: 10px 14px; font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; max-width: 90vw; }
   #hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 3; font-size: 12px; opacity: .6; pointer-events: none; text-align: center; }
-  @media (max-width: 700px) { #hint { display: none; } }
-  #onboard { position: fixed; inset: 0; background: #0d1a17e6; display: flex; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+  @media (max-width: 900px) { #hint { display: none; } }
+  #usage { position: fixed; right: 16px; bottom: 16px; z-index: 4; background: #0d1a17cc; border: 1px solid #ffffff26; border-radius: 99px; padding: 6px 12px; font-size: 12px; }
+  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 30; background: var(--gold); color: #1b1400; padding: 10px 16px; border-radius: 10px; font-weight: 600; }
+  #onboard, #pfmodal { position: fixed; inset: 0; background: #0d1a17e6; display: flex; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+  #pfmodal { z-index: 12; }
   .hidden { display: none !important; }
-  .card { background: #14241f; border: 1px solid #ffffff26; border-radius: 16px; padding: 26px; max-width: 560px; width: 100%; max-height: 90vh; overflow: auto; }
+  .card { background: #14241f; border: 1px solid #ffffff26; border-radius: 16px; padding: 26px; max-width: 600px; width: 100%; max-height: 92vh; overflow: auto; }
   .card h2 { margin: 0 0 14px; color: var(--gold); }
   .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
   .chip { padding: 8px 13px; border-radius: 99px; background: #ffffff14; cursor: pointer; font-size: 14px; border: 1px solid transparent; user-select: none; }
+  .chip.cap { text-transform: capitalize; }
   .chip.on { background: var(--gold); color: #1b1400; font-weight: 600; }
-  #panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #14241ff5; border-left: 1px solid #ffffff26; padding: 22px; overflow: auto; z-index: 8; }
+  .fld { margin-top: 12px; }
+  .fld label { display: block; font-size: 12px; opacity: .75; margin-bottom: 5px; }
+  input, select { width: 100%; padding: 9px 11px; border-radius: 10px; background: #1f342d; color: #fff; border: 1px solid #ffffff26; font-size: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #14241ff5; border-left: 1px solid #ffffff26; padding: 22px; overflow: auto; z-index: 9; }
   #panel h3 { margin: 6px 0; font-size: 21px; }
+  #left { position: fixed; top: 70px; left: 14px; bottom: 70px; width: min(360px, 92vw); background: #14241ff5; border: 1px solid #ffffff26; border-radius: 14px; padding: 14px; overflow: auto; z-index: 7; }
+  .lhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 16px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .item { background: #ffffff0f; border-radius: 10px; padding: 10px 12px; margin-top: 8px; cursor: pointer; }
+  .item:hover { background: #ffffff1c; }
+  .it-title { font-weight: 700; font-size: 14px; }
+  .it-sub { font-size: 12px; opacity: .75; margin-top: 2px; }
+  .it-reason { font-size: 13px; margin-top: 6px; color: #ffe29a; }
   .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #10201c; }
   .tag { display: inline-block; font-size: 12px; background: #ffffff14; padding: 3px 9px; border-radius: 99px; margin: 3px 4px 0 0; }
   .match { margin: 12px 0; font-size: 18px; color: #8dffa8; }
   .box { background: #ffffff0f; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; line-height: 1.5; }
-  select { padding: 9px; border-radius: 10px; background: #1f342d; color: #fff; border: 1px solid #ffffff26; }
+  .box.pick { border: 1px solid var(--gold); background: #e6b45022; }
   a.link { display: inline-block; margin-top: 14px; background: #1fa971; color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; }
   .small { font-size: 12px; opacity: .65; margin-top: 6px; }
 
-  /* pins */
   .pinbox { position: absolute; left: 0; top: 0; width: 38px; height: 38px; transform: translate(-50%, -50%); cursor: pointer; pointer-events: auto; }
   .bubble { width: 38px; height: 38px; border-radius: 50%; background: var(--paper); border: 3px solid var(--c); display: flex; align-items: center; justify-content: center; font-size: 19px; animation: pulse 2.4s infinite; transition: transform .15s; }
   .pinbox:hover .bubble { transform: scale(1.4); }
+  .flag { position: absolute; right: -8px; top: -10px; font-size: 14px; pointer-events: none; }
   @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(var(--rgb), .65); }
     70% { box-shadow: 0 0 0 16px rgba(var(--rgb), 0); }
@@ -48,12 +65,13 @@
   }
   .name { display: none; position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; background: #0d1a17dd; color: #fff; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--c); pointer-events: none; }
   body.names .name { display: block; }
-  .hovercard { position: absolute; bottom: calc(100% + 14px); left: 50%; width: 220px; transform: translateX(-50%) scale(.9); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; background: var(--paper); color: #2b2417; border: 2px solid var(--c); border-radius: 12px; padding: 10px 12px; box-shadow: 0 8px 24px #0009; text-align: left; font-family: Georgia, serif; }
+  .hovercard { position: absolute; bottom: calc(100% + 14px); left: 50%; width: 230px; transform: translateX(-50%) scale(.9); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; background: var(--paper); color: #2b2417; border: 2px solid var(--c); border-radius: 12px; padding: 10px 12px; box-shadow: 0 8px 24px #0009; text-align: left; font-family: Georgia, serif; }
   .pinbox:hover .hovercard { opacity: 1; transform: translateX(-50%) scale(1); }
   .hc-type { display: inline-block; font-family: -apple-system, system-ui, sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 99px; color: #10201c; }
   .hc-title { font-size: 14px; font-weight: 700; margin-top: 6px; line-height: 1.25; }
   .hc-sub { font-size: 12px; opacity: .75; margin-top: 3px; }
   .hc-match { font-size: 12px; color: #1d7a3b; font-weight: 700; margin-top: 4px; font-family: -apple-system, system-ui, sans-serif; }
+  .hc-reason { font-size: 12px; margin-top: 5px; color: #7a4a00; }
   .hc-go { font-size: 11px; margin-top: 6px; color: #8a5a00; font-family: -apple-system, system-ui, sans-serif; }
 </style>
 </head>
@@ -64,6 +82,9 @@
   <span class="brand">🎓 GlobGig</span>
   <span class="sarvam">Powered by Sarvam AI</span>
   <span id="count"></span>
+  <button id="findBtn">✨ Find my opportunities</button>
+  <button class="ghost" id="profBtn">👤 Profile</button>
+  <button class="ghost" id="spaceBtn">⭐ My Space <span id="spaceN"></span></button>
   <button class="ghost" id="namesBtn">Names: off</button>
   <button class="ghost" id="themeBtn">🎨 Theme</button>
   <button class="ghost" id="reset">Change filters</button>
@@ -71,8 +92,12 @@
 
 <div id="legend"></div>
 <div id="hint">Drag to rotate · Scroll to zoom · Hover a pin · Click to open</div>
+<div id="usage"></div>
+<div id="toast" class="hidden"></div>
 
 <div id="onboard"><div class="card" id="obcard"></div></div>
+<div id="pfmodal" class="hidden"><div class="card" id="pfcard"></div></div>
+<div id="left" class="hidden"></div>
 <div id="panel" class="hidden"></div>
 
 <script src="https://unpkg.com/globe.gl"></script>
@@ -81,8 +106,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COLORS = { internship: '#4fc3f7', contest: '#ffb74d', workshop: '#81c784', course: '#ce93d8' };
 const ICONS = { internship: '🔬', contest: '🏆', workshop: '🛠️', course: '📚' };
+const TYPES = ['internship', 'course', 'contest', 'workshop'];
+const YEARS = ['School', '1st year', '2nd year', '3rd year', '4th year', 'Postgraduate', 'Working professional'];
+const COUNTRIES = ['India', 'United States', 'United Kingdom', 'Germany', 'Canada', 'Australia', 'Singapore', 'Japan', 'Russia', 'China', 'United Arab Emirates', 'South Africa', 'Brazil'];
 const hexToRgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 const short = t => { const w = t.split(' '); const s = w.slice(0, 3).join(' '); return w.length > 3 ? s + '…' : s; };
+
+function lsGet(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
 const BASE = 'https://unpkg.com/three-globe/example/img/';
 const THEMES = [
@@ -90,27 +121,47 @@ const THEMES = [
   { name: 'Atlas', img: 'earth-day.jpg', bg: '#0e1726', sky: null, atm: '#8ec5ff' },
   { name: 'Starry Blue', img: 'earth-blue-marble.jpg', bg: '#000011', sky: 'night-sky.png', atm: '#5aa9ff' }
 ];
-let themeIdx = 0, meta = null, data = [], panelOpen = false, idleTimer = null;
+
+let themeIdx = 0, meta = null, data = [], ALL = [], panelOpen = false, idleTimer = null;
+let leftMode = null, spaceTab = 'saved';
+let picksMap = {}, picksState = { loading: false, error: '', list: [] };
 let state = { field: null, branches: [], interests: [] };
+let profile = lsGet('globgig_profile', null);
+let space = lsGet('globgig_space', {});
 
 $('legend').innerHTML = Object.keys(COLORS).map(k =>
   '<span>' + ICONS[k] + ' ' + k[0].toUpperCase() + k.slice(1) + '</span>').join('');
 
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add('hidden'), 2600);
+}
+
+function flagFor(id) {
+  const s = space[id];
+  if (!s) return '';
+  return s.participated ? '✅' : s.saved ? '⭐' : s.interested ? '🙋' : '';
+}
+
 function makePin(d) {
-  const c = COLORS[d.type] || '#ffffff';
+  const picked = !!picksMap[d.id];
+  const c = picked ? '#ffd54f' : (COLORS[d.type] || '#ffffff');
+  const flag = flagFor(d.id);
   const el = document.createElement('div');
   el.style.pointerEvents = 'auto';
   el.style.transition = 'opacity .25s';
   const matchLine = d.match == null ? '' : '<div class="hc-match">Match ' + d.match + '%</div>';
+  const reasonLine = picked ? '<div class="hc-reason">🎯 ' + esc(picksMap[d.id]) + '</div>' : '';
   el.innerHTML =
     '<div class="pinbox" style="--c:' + c + ';--rgb:' + hexToRgb(c).join(',') + '">' +
-      '<div class="bubble">' + (ICONS[d.type] || '📍') + '</div>' +
+      '<div class="bubble">' + (picked ? '🌟' : (ICONS[d.type] || '📍')) + '</div>' +
+      (flag ? '<div class="flag">' + flag + '</div>' : '') +
       '<div class="name">' + esc(short(d.title)) + '</div>' +
       '<div class="hovercard">' +
-        '<div class="hc-type" style="background:' + c + '">' + esc(d.type) + '</div>' +
+        '<div class="hc-type" style="background:' + (COLORS[d.type] || '#ccc') + '">' + esc(d.type) + '</div>' +
         '<div class="hc-title">' + esc(d.title) + '</div>' +
         '<div class="hc-sub">' + esc(d.organization) + ' · ' + esc(d.city) + '</div>' +
-        matchLine +
+        matchLine + reasonLine +
         '<div class="hc-go">Click to open →</div>' +
       '</div>' +
     '</div>';
@@ -131,6 +182,7 @@ if (globe.htmlElementVisibilityModifier) {
     el.style.pointerEvents = isVisible ? 'auto' : 'none';
   });
 }
+function refreshPins() { globe.htmlElementsData(data.map(d => Object.assign({}, d))); }
 
 function applyTheme(i) {
   const t = THEMES[i];
@@ -166,6 +218,27 @@ $('namesBtn').onclick = () => {
   $('namesBtn').textContent = 'Names: ' + (document.body.classList.contains('names') ? 'on' : 'off');
 };
 
+async function loadUsage() {
+  try {
+    const j = await (await fetch('/usage')).json();
+    $('usage').textContent = '⚡ Sarvam calls today: ' + j.today.total + ' / ' + j.daily_cap;
+  } catch (e) {}
+}
+
+function updateSpaceCount() {
+  const n = Object.keys(space).length;
+  $('spaceN').textContent = n ? '(' + n + ')' : '';
+}
+
+function setFlag(id, k) {
+  const s = space[id] || {};
+  s[k] = !s[k];
+  if (!s.saved && !s.interested && !s.participated) delete space[id]; else space[id] = s;
+  lsSet('globgig_space', space);
+  updateSpaceCount(); refreshPins();
+  if (leftMode === 'space') renderLeft();
+}
+
 async function loadData() {
   const p = new URLSearchParams();
   if (state.field) p.append('field', state.field);
@@ -173,7 +246,7 @@ async function loadData() {
   state.interests.forEach(i => p.append('interest', i));
   const r = await fetch('/opportunities?' + p.toString());
   data = await r.json();
-  globe.htmlElementsData(data);
+  refreshPins();
   $('count').textContent = data.length ? data.length + ' opportunities' : 'No matches. Try Change filters.';
   if (data.length && (state.branches.length || state.interests.length)) {
     globe.pointOfView({ lat: data[0].lat, lng: data[0].lng, altitude: 1.9 }, 1500);
@@ -188,10 +261,10 @@ function el(tag, cls, text, onclick) {
   return e;
 }
 
-function chips(list, selected) {
+function chips(list, selected, cap) {
   const wrap = el('div', 'row');
   list.forEach(x => {
-    const c = el('span', 'chip' + (selected.includes(x) ? ' on' : ''), x);
+    const c = el('span', 'chip' + (cap ? ' cap' : '') + (selected.includes(x) ? ' on' : ''), x);
     c.onclick = () => {
       const i = selected.indexOf(x);
       if (i >= 0) selected.splice(i, 1); else selected.push(x);
@@ -229,6 +302,173 @@ function render(step) {
   }
 }
 
+/* ---------- Profile ---------- */
+function labeled(text, node) {
+  const w = el('div', 'fld');
+  w.appendChild(el('label', '', text));
+  w.appendChild(node);
+  return w;
+}
+function textInput(val, ph, listId) {
+  const i = document.createElement('input');
+  i.value = val || ''; i.placeholder = ph || '';
+  if (listId) i.setAttribute('list', listId);
+  return i;
+}
+function selectInput(options, val) {
+  const s = document.createElement('select');
+  options.forEach(o => { const op = document.createElement('option'); op.textContent = o; if (o === val) op.selected = true; s.appendChild(op); });
+  return s;
+}
+
+function openProfile() {
+  const draft = Object.assign(
+    { name: '', country: '', city: '', college: '', year: '', field: null, branches: [], interests: [], looking_for: [], language: 'English' },
+    JSON.parse(JSON.stringify(profile || {}))
+  );
+  const c = $('pfcard'); c.innerHTML = '';
+  c.appendChild(el('h2', '', '👤 Your profile'));
+  c.appendChild(el('div', 'small', 'Saved only in this browser. Only your country, year, field, interests, preferences and language are sent to Sarvam when you press Find my opportunities.'));
+
+  const name = textInput(draft.name, 'Your name');
+  const country = textInput(draft.country, 'e.g. India', 'countries');
+  const dl = document.createElement('datalist'); dl.id = 'countries';
+  COUNTRIES.forEach(x => { const o = document.createElement('option'); o.value = x; dl.appendChild(o); });
+  c.appendChild(dl);
+  const city = textInput(draft.city, 'e.g. Tumakuru');
+  const college = textInput(draft.college, 'Your college');
+  const year = selectInput([''].concat(YEARS), draft.year);
+  const lang = selectInput(['English'].concat(meta.languages), draft.language);
+
+  const g1 = el('div', 'two'); g1.appendChild(labeled('Name', name)); g1.appendChild(labeled('Country', country));
+  const g2 = el('div', 'two'); g2.appendChild(labeled('City', city)); g2.appendChild(labeled('Year of study', year));
+  c.appendChild(g1); c.appendChild(g2);
+  c.appendChild(labeled('College or university', college));
+
+  const fieldRow = el('div', 'row');
+  const brWrap = el('div');
+  function drawBranches() {
+    brWrap.innerHTML = '';
+    if (draft.field) brWrap.appendChild(chips(meta.branches[draft.field] || [], draft.branches));
+  }
+  meta.fields.forEach(f => {
+    const ch = el('span', 'chip' + (draft.field === f ? ' on' : ''), f);
+    ch.onclick = () => {
+      draft.field = f; draft.branches = [];
+      Array.from(fieldRow.children).forEach(x => x.classList.toggle('on', x.textContent === f));
+      drawBranches();
+    };
+    fieldRow.appendChild(ch);
+  });
+  const fw = el('div', 'fld'); fw.appendChild(el('label', '', 'Field')); fw.appendChild(fieldRow);
+  c.appendChild(fw);
+  const bw = el('div', 'fld'); bw.appendChild(el('label', '', 'Branch (pick one or more)')); bw.appendChild(brWrap);
+  c.appendChild(bw);
+  drawBranches();
+
+  const iw = el('div', 'fld'); iw.appendChild(el('label', '', 'Interests')); iw.appendChild(chips(meta.interests, draft.interests));
+  c.appendChild(iw);
+  const lw = el('div', 'fld'); lw.appendChild(el('label', '', 'I am looking for')); lw.appendChild(chips(TYPES, draft.looking_for, true));
+  c.appendChild(lw);
+  c.appendChild(labeled('Preferred language for AI replies', lang));
+
+  const row = el('div', 'row');
+  row.appendChild(el('button', 'ghost', 'Cancel', () => $('pfmodal').classList.add('hidden')));
+  row.appendChild(el('button', 'big', 'Save profile', () => {
+        draft.name = name.value.trim(); draft.country = country.value.trim(); draft.city = city.value.trim();
+    draft.college = college.value.trim(); draft.year = year.value; draft.language = lang.value;
+    profile = draft; lsSet('globgig_profile', profile);
+    $('pfmodal').classList.add('hidden');
+    updateProfileBtn(); applyProfile(); toast('Profile saved');
+  }));
+  c.appendChild(row);
+  $('pfmodal').classList.remove('hidden');
+}
+
+function updateProfileBtn() {
+  $('profBtn').textContent = profile && profile.name ? '👤 ' + profile.name.split(' ')[0] : '👤 Profile';
+}
+
+function applyProfile() {
+  if (!profile) return;
+  picksMap = {}; picksState = { loading: false, error: '', list: [] };
+  state = { field: profile.field || null, branches: (profile.branches || []).slice(), interests: (profile.interests || []).slice() };
+  $('onboard').classList.add('hidden');
+  loadData();
+}
+
+/* ---------- Find my opportunities (Sarvam) ---------- */
+async function findMine() {
+  if (!profile) { toast('Create your profile first'); openProfile(); return; }
+  leftMode = 'picks'; picksState = { loading: true, error: '', list: [] }; renderLeft();
+  try {
+    const payload = Object.assign({}, profile, { field: profile.field || '' });
+    const r = await fetch('/recommend', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profile: payload }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || 'Request failed');
+    picksMap = {};
+    j.picks.forEach(p => { picksMap[p.opportunity.id] = p.reason; });
+    picksState = { loading: false, error: '', list: j.picks, fallback: j.fallback };
+    data = j.picks.map(p => Object.assign({}, p.opportunity, { reason: p.reason }));
+    refreshPins();
+    $('count').textContent = 'Top ' + data.length + ' picks for you';
+    if (data.length) globe.pointOfView({ lat: data[0].lat, lng: data[0].lng, altitude: 2.0 }, 1500);
+  } catch (e) {
+    picksState = { loading: false, error: e.message, list: [] };
+  }
+  renderLeft(); loadUsage();
+}
+
+/* ---------- Left drawer: picks and My Space ---------- */
+function itemRow(o, extra) {
+  const r = el('div', 'item');
+  r.appendChild(el('div', 'it-title', (ICONS[o.type] || '📍') + ' ' + o.title));
+  r.appendChild(el('div', 'it-sub', o.organization + ' · ' + o.city + ', ' + o.country));
+  if (extra) r.appendChild(el('div', 'it-reason', extra));
+  r.onclick = () => openPanel(o);
+  return r;
+}
+
+function renderLeft() {
+  const box = $('left');
+  if (!leftMode) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden'); box.innerHTML = '';
+  const head = el('div', 'lhead');
+  head.appendChild(el('b', '', leftMode === 'picks' ? '🎯 Top picks for you' : '⭐ My Space'));
+  head.appendChild(el('button', 'ghost', '✕', () => { leftMode = null; renderLeft(); }));
+  box.appendChild(head);
+
+  if (leftMode === 'picks') {
+    box.appendChild(el('div', 'small', 'Chosen by Sarvam-105B from your profile'));
+    if (picksState.loading) box.appendChild(el('div', 'box', 'Sarvam is reading your profile…'));
+    else if (picksState.error) box.appendChild(el('div', 'box', 'Could not get picks: ' + picksState.error));
+    else {
+      if (picksState.fallback) box.appendChild(el('div', 'box', 'Sarvam did not reply, so these are the closest matches by score.'));
+      picksState.list.forEach(p => box.appendChild(itemRow(p.opportunity, '🎯 ' + p.reason)));
+      const row = el('div', 'row');
+      row.appendChild(el('button', 'ghost', 'Show everything again', () => {
+        picksMap = {}; leftMode = null; renderLeft(); applyProfile();
+      }));
+      box.appendChild(row);
+    }
+  } else {
+    if (profile) {
+      box.appendChild(el('div', 'small', [profile.name, profile.country, (profile.branches || []).join(', ')].filter(Boolean).join(' · ')));
+    }
+    const tabs = el('div', 'tabs');
+    [['saved', '⭐ Saved'], ['interested', '🙋 Interested'], ['participated', '✅ Participated']].forEach(t => {
+      const n = Object.keys(space).filter(id => space[id][t[0]]).length;
+      tabs.appendChild(el('span', 'chip' + (spaceTab === t[0] ? ' on' : ''), t[1] + ' (' + n + ')', () => { spaceTab = t[0]; renderLeft(); }));
+    });
+    box.appendChild(tabs);
+    const ids = Object.keys(space).filter(id => space[id][spaceTab]);
+    const items = ids.map(id => ALL.find(o => String(o.id) === String(id))).filter(Boolean);
+    if (!items.length) box.appendChild(el('div', 'box', 'Nothing here yet. Open an opportunity and use the Save, Interested or Participated buttons.'));
+    items.forEach(o => box.appendChild(itemRow(o)));
+  }
+}
+
+/* ---------- Detail panel ---------- */
 function openPanel(d) {
   panelOpen = true;
   clearTimeout(idleTimer);
@@ -239,30 +479,42 @@ function openPanel(d) {
   const tags = (d.branches || []).concat(d.interests || []).map(t => '<span class="tag">' + esc(t) + '</span>').join('');
   const match = d.match == null ? '' : '<div class="match">Match with you: <b>' + d.match + '%</b></div>';
   const langs = meta.languages.map(l => '<option>' + esc(l) + '</option>').join('');
+  const reason = d.reason || picksMap[d.id];
+  const reasonBox = reason ? '<div class="box pick">🎯 <b>Why Sarvam picked this for you:</b> ' + esc(reason) + '</div>' : '';
+  const s = space[d.id] || {};
+  const stBtn = (k, label) => '<button class="ghost st' + (s[k] ? ' on' : '') + '" data-k="' + k + '">' + label + '</button>';
   p.innerHTML =
     '<button class="ghost" id="closeBtn">Close ✕</button>' +
     '<div style="margin-top:14px"><span class="badge" style="background:' + color + '">' + (ICONS[d.type] || '') + ' ' + esc(d.type) + '</span></div>' +
     '<h3>' + esc(d.title) + '</h3>' +
     '<div>' + esc(d.organization) + ' · ' + esc(d.city) + ', ' + esc(d.country) + '</div>' +
-    match +
+    match + reasonBox +
+    '<div class="row">' + stBtn('saved', '⭐ Save') + stBtn('interested', '🙋 Interested') + stBtn('participated', '✅ Participated') + '</div>' +
     '<div class="box" id="sumBox">' + esc(d.summary) + '</div>' +
     '<div class="box"><b>Deadline:</b> ' + esc(d.deadline || 'Check the website') + '</div>' +
     '<div style="margin-top:8px">' + tags + '</div>' +
     '<div class="row"><button id="whyBtn">✨ Why this fits me</button></div>' +
     '<div class="box hidden" id="whyOut"></div>' +
-    '<div class="row"><select id="lang">' + langs + '</select><button id="trBtn">Translate</button></div>' +
+    '<div class="row"><select id="lang" style="width:auto">' + langs + '</select><button id="trBtn">Translate</button></div>' +
     '<div class="box hidden" id="trOut"></div>' +
     '<div class="small">AI features by Sarvam-105B and Sarvam Mayura</div>' +
     '<a class="link" target="_blank" rel="noopener" href="' + esc(d.url) + '">Open official page ↗</a>';
+  if (profile && profile.language && meta.languages.includes(profile.language)) $('lang').value = profile.language;
   $('closeBtn').onclick = () => { p.classList.add('hidden'); panelOpen = false; scheduleResume(1000); };
+  p.querySelectorAll('button.st').forEach(b => {
+    b.onclick = () => { const k = b.getAttribute('data-k'); setFlag(d.id, k); b.classList.toggle('on', !!(space[d.id] && space[d.id][k])); };
+  });
   $('whyBtn').onclick = async () => {
     const out = $('whyOut'); out.classList.remove('hidden'); out.textContent = 'Asking Sarvam…';
+    const br = profile ? (profile.branches || []) : state.branches;
+    const it = profile ? (profile.interests || []) : state.interests;
     try {
       const r = await fetch('/why', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ opp_id: d.id, branches: state.branches, interests: state.interests }) });
+        body: JSON.stringify({ opp_id: d.id, branches: br, interests: it }) });
       const j = await r.json();
       out.textContent = j.reason || j.detail || 'No answer';
     } catch (e) { out.textContent = 'Could not reach the server.'; }
+    loadUsage();
   };
   $('trBtn').onclick = async () => {
     const out = $('trOut'); out.classList.remove('hidden'); out.textContent = 'Translating with Sarvam…';
@@ -272,11 +524,16 @@ function openPanel(d) {
       const j = await r.json();
       out.textContent = j.translated_text || j.detail || 'No answer';
     } catch (e) { out.textContent = 'Could not reach the server.'; }
+    loadUsage();
   };
 }
 
+$('findBtn').onclick = findMine;
+$('profBtn').onclick = openProfile;
+$('spaceBtn').onclick = () => { leftMode = leftMode === 'space' ? null : 'space'; renderLeft(); };
 $('reset').onclick = () => {
   state = { field: null, branches: [], interests: [] };
+  picksMap = {}; leftMode = null; renderLeft();
   $('panel').classList.add('hidden');
   panelOpen = false;
   $('onboard').classList.remove('hidden');
@@ -285,8 +542,10 @@ $('reset').onclick = () => {
 
 (async function init() {
   meta = await (await fetch('/meta')).json();
-  await loadData();
-  render(1);
+  ALL = await (await fetch('/opportunities')).json();
+  updateProfileBtn(); updateSpaceCount(); loadUsage();
+  if (profile) { applyProfile(); }
+  else { await loadData(); render(1); }
 })();
 </script>
 </body>
