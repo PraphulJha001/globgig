@@ -1,27 +1,35 @@
 # GlobGig
 
-Explore courses, workshops, research internships and contests on a 3D globe, filtered by your branch and interests. Built for the Indus AI hackathon by Sarvam.
+Explore courses, workshops, research internships and contests on a 3D globe, matched to your branch, interests and language. Built for the Indus AI hackathon by Sarvam.
 
 ## Where Sarvam is used
 
-| Sarvam product | File | What it does |
+| Sarvam product | Where | What it does |
 |---|---|---|
-| Sarvam-105B (chat) | extractor.py, POST /extract | Reads raw webpage text and returns a structured opportunity with type, location, coordinates and deadline |
-| Sarvam-105B (chat) | extractor.py, retag_seeds.py | Tags every opportunity with field, branches and interests from fixed lists |
-| Sarvam-105B (chat) | sarvam_tools.py, POST /why | Explains in one sentence why an opportunity fits the student |
-| Sarvam Mayura (translation) | sarvam_tools.py, POST /translate | Translates opportunity summaries into Hindi, Kannada, Tamil and more |
-| Sarvam-105B (chat) | ingest.py, scheduler_run.py | Auto-feed every 12 hours; Sarvam is called only for new or changed pages, which saves credits |
+| Sarvam-105B | extractor.py, ingest.py | Reads live college and organiser pages and returns structured, tagged opportunities |
+| Sarvam-105B | main.py /recommend, /why | "Find my opportunities" picks from your profile, and a one-line reason each opportunity fits you |
+| Sarvam-105B | sarvam_tools.py voice_to_filters | Turns a spoken request into search filters |
+| Mayura (translation) | sarvam_tools.py, /translate | Translates summaries into Hindi, Kannada, Tamil and more |
+| Bulbul v3 (text to speech) | sarvam_tools.py, /speak | Reads opportunities aloud, in the translated language |
+| Saaras v3 (speech to text) | sarvam_tools.py, /voice/search | Voice search in Indian languages |
+| Sarvam Vision (Document AI) | sarvam_more.py | Reads posters and PDFs submitted by students |
+| Sarvam Prism (Decisions API) | trust.py | Probability that a suggested opportunity is genuine or a scam |
+| EmbeddingGemma 2 | trust.py | Duplicate detection for suggested opportunities |
 
-## How it works
+Usage is logged per product and capped daily (see /usage).
 
-1. Pick STEM or Non-STEM, your branch and your interests.
-2. The globe shows matching opportunities as pins with short names.
-3. Click a pin for details, a match score, an AI explanation of why it fits you, translation, and the official link.
+## Features
+
+1. Globe with study-themed pins, hover cards and a match score
+2. Profile and My Space (saved, interested, participated), stored in the browser
+3. Voice search and listen-aloud
+4. Community suggestions with an AI trust score and an admin review queue
+5. Auto-feed script that only calls Sarvam when a page has changed
 
 ## Run it
 
-1. Create a .env file with SARVAM_API_KEY=your_key
-2. pip install sarvamai python-dotenv fastapi uvicorn requests beautifulsoup4 apscheduler
+1. Create a .env file with SARVAM_API_KEY=your_key and ADMIN_KEY=your_secret
+2. pip install -U sarvamai python-dotenv fastapi uvicorn requests beautifulsoup4 python-multipart
 3. uvicorn main:app --reload
 4. Open http://127.0.0.1:8000/ (API docs at /docs)
-5. Run python ingest.py to pull in new opportunities from data/sources.json
+5. python ingest.py pulls in new opportunities from data/sources.json
