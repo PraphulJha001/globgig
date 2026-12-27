@@ -160,3 +160,11 @@ def why(req: WhyRequest):
 
 
 app.mount("/app", StaticFiles(directory="static", html=True), name="app")
+
+
+from usage import summary as usage_summary
+
+
+@app.get("/usage")
+def usage():
+    return usage_summary()

@@ -1,5 +1,6 @@
 import re
 from sarvam_chat import client, chat
+from usage import check_budget, log_call
 
 LANGS = {
     "Hindi": "hi-IN",
@@ -14,12 +15,15 @@ LANGS = {
 
 
 def translate_text(text, lang_code):
+    check_budget()
+    text = text[:900]
     resp = client.text.translate(
-        input=text[:900],
+        input=text,
         source_language_code="en-IN",
         target_language_code=lang_code,
         model="mayura:v1",
     )
+    log_call("mayura:v1", "translate", len(text))
     return resp.translated_text
 
 
@@ -33,7 +37,7 @@ def why_match(opp, branches, interests):
         "If it only partly fits, say so honestly. Reply with only that sentence."
     )
     for _ in range(3):
-        resp = chat([{"role": "user", "content": prompt}], temperature=0.3, max_tokens=1500)
+        resp = chat([{"role": "user", "content": prompt}], temperature=0.3, max_tokens=1500, purpose="why_match")
         text = resp.choices[0].message.content or ""
         text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
         if text:
