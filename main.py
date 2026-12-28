@@ -402,3 +402,9 @@ def admin_decide(req: DecideRequest):
         return decide_submission(req.id, req.action)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+from agent import router as agent_router
+app.include_router(agent_router)
+
+

@@ -71,3 +71,31 @@ def vision_read(data, filename, mime):
     text = "\n".join(z.read(n).decode("utf-8", "ignore") for n in z.namelist() if n.lower().endswith(".md"))
     log_call("sarvam-vision", "read_poster", len(data))
     return text
+
+
+def embed_prefixed(inputs, purpose="semantic_search"):
+    check_budget()
+    r = requests.post(
+        "https://api.sarvam.ai/v2/embeddings",
+        headers={"api-subscription-key": API_KEY, "Content-Type": "application/json"},
+        json={"model": "embeddinggemma-2", "input": inputs},
+        timeout=40,
+    )
+    r.raise_for_status()
+    rows = sorted(r.json()["data"], key=lambda d: d.get("index", 0))
+    log_call("embeddinggemma-2", purpose, sum(len(t) for t in inputs))
+    return [d["embedding"] for d in rows]
+
+
+def embed_prefixed(inputs, purpose="semantic_search"):
+    check_budget()
+    r = requests.post(
+        "https://api.sarvam.ai/v2/embeddings",
+        headers={"api-subscription-key": API_KEY, "Content-Type": "application/json"},
+        json={"model": "embeddinggemma-2", "input": inputs},
+        timeout=40,
+    )
+    r.raise_for_status()
+    rows = sorted(r.json()["data"], key=lambda d: d.get("index", 0))
+    log_call("embeddinggemma-2", purpose, sum(len(t) for t in inputs))
+    return [d["embedding"] for d in rows]
