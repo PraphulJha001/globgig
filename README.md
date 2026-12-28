@@ -2,6 +2,8 @@
 
 **Every opportunity on Earth, matched to you.**
 
+**Live demo: https://globgig.onrender.com/app/**
+
 GlobGig puts courses, workshops, research internships and contests from around the world on a 3D globe, then uses Sarvam AI to find, tag, match, translate, read aloud, vet and plan them in Indian languages and English.
 
 Built for the **Indus AI Year-End Hackathon by Sarvam** by Praphul Chandra Jha.
