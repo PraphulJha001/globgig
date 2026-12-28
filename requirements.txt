@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sarvamai>=0.1.52
+python-dotenv
+requests
+beautifulsoup4
+pydantic
+python-multipart
+apscheduler

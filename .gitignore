@@ -4,3 +4,7 @@ __pycache__/.vscode/
 __pycache__/
 data/usage.json
 data/submissions.json
+
+.vscode/
+.DS_Store
+data/ingest_state.json
