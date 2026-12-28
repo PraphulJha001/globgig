@@ -101,9 +101,23 @@
   function wander() {
     clearTimeout(wtimer);
     if (!roam || chatOpen || hover || !mascot) { wtimer = setTimeout(wander, 3000); return; }
-    var x = 20 + Math.random() * Math.max(50, window.innerWidth - 160);
-    var y = 100 + Math.random() * Math.max(50, window.innerHeight - 300);
+    var W = window.innerWidth, H = window.innerHeight;
     var cx = parseFloat(mascot.style.left) || 0;
+    var x, y;
+    if (Math.random() < 0.4) {
+      var top = Math.random() < 0.5;
+      x = 40 + Math.random() * Math.max(50, W - 200);
+      y = top ? -62 : H - 66;
+      mascot.classList.toggle('peekT', top);
+      mascot.classList.toggle('ggflip', x < cx);
+      mascot.style.left = x + 'px'; mascot.style.top = y + 'px';
+      setTimeout(function () { if (!chatOpen && !hover) say(top ? 'Psst! Up here!' : 'Peekaboo!', 2500); }, 6500);
+      wtimer = setTimeout(wander, 10000 + Math.random() * 3000);
+      return;
+    }
+    mascot.classList.remove('peekT');
+    x = 20 + Math.random() * Math.max(50, W - 160);
+    y = 100 + Math.random() * Math.max(50, H - 300);
     mascot.classList.toggle('ggflip', x < cx);
     mascot.style.left = x + 'px'; mascot.style.top = y + 'px';
     wtimer = setTimeout(wander, 7000 + Math.random() * 4000);
@@ -132,7 +146,7 @@
     chatOpen = !chatOpen;
     chat.classList.toggle('hidden', !chatOpen); chat.classList.toggle('open', chatOpen);
     if (chatOpen) {
-      if (!msgs.children.length) { addMsg('bot', AG[cur].greet); setChips(['Suggest something for me', 'Show me contests', 'Anything in Europe?']); }
+      if (!msgs.children.length) { addMsg('bot', AG[cur].greet); setChips(['What should I do today?', 'Suggest something for me', 'Show me contests']); }
       mascot.style.left = Math.max(10, window.innerWidth - 16 - 380 - 110) + 'px';
       mascot.style.top = Math.max(100, window.innerHeight - 52 - 150) + 'px';
       $('ggtext').focus();
@@ -158,12 +172,7 @@
     var lang = (profile && profile.language) || 'English';
     talk(true);
     try {
-      var r = await fetch('/agent/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: cur, text: text, language: lang }) });
-      var j = await r.json();
-      if (!r.ok) throw new Error(j.detail || 'Request failed');
-      player.src = 'data:' + j.mime + ';base64,' + j.audio_b64;
-      player.onended = function () { talk(false); };
-      await player.play();
+      await window.GG_SPEAK(cur, text, lang, function () { talk(false); });
     } catch (e) { talk(false); toast('Could not speak: ' + e.message); }
     loadUsage();
   }
@@ -190,7 +199,7 @@
     talk(true);
     try {
       var r = await fetch('/agent/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ agent: cur, message: text, history: hist.slice(-6), profile: profile || {} }) });
+        body: JSON.stringify({ agent: cur, message: text, history: hist.slice(-6), profile: profile || {}, exams: (window.GG_PLAN ? GG_PLAN.examsForAgent() : []), tasks: (window.GG_PLAN ? GG_PLAN.tasksForAgent() : []) }) });
       var j = await r.json();
       if (!r.ok) throw new Error(j.detail || 'Request failed');
       wait.remove();
