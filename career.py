@@ -297,3 +297,187 @@ def career_matches(req: MatchReq):
     if not matches:
         matches = [dict(o, reason="Relevant to your target career and skill gaps.", fit="good", closes_gap="") for o in cands[:5]]
     return {"matches": matches[:6]}
+
+
+from typing import List
+
+
+def _opp(oid):
+    for o in _items():
+        if o["id"] == oid:
+            return o
+    return None
+
+
+class KitReq(BaseModel):
+    profile: Dict[str, Any]
+    career: str
+    opp_id: int
+    language: str = "English"
+
+
+@router.post("/career/apply-kit")
+def career_apply_kit(req: KitReq):
+    o = _opp(req.opp_id)
+    if not o:
+        raise HTTPException(status_code=404, detail="Opportunity not found")
+    lang = req.language or "English"
+    system = (
+        "You help a student prepare an application. Use ONLY facts that appear in the resume profile and the opportunity details. "
+        "Never invent experience, grades, links, deadlines or requirements. "
+        'Return ONLY one JSON object with no markdown fences, in this shape: {"cover_note": "...", "resume_tweaks": ["..."], "checklist": ["..."], '
+        '"interview": [{"q": "...", "tip": "..."}], "note": "..."}. '
+        "cover_note: a ready-to-send message of at most 170 words, written in English, addressed to the programme team, naming the opportunity and "
+        "using two real strengths from the resume, ending with [Your name] as a placeholder. "
+        "resume_tweaks: up to 5 specific edits, such as which resume item to move up or rephrase for this opportunity and why. "
+        "checklist: 6 to 8 practical steps, starting with reading the official page for eligibility and documents. "
+        "interview: exactly 5 likely questions, each with a one-sentence tip. "
+        "note: one sentence reminding the student to verify the requirements on the official page. "
+        "Write resume_tweaks, checklist, tips and note in " + lang + ", and keep the cover note and interview questions in English."
+    )
+    user = json.dumps({
+        "career": req.career[:80],
+        "opportunity": {"title": o["title"], "organization": o["organization"], "type": o["type"], "summary": o["summary"],
+                        "deadline": o.get("deadline"), "where": o["city"] + ", " + o["country"]},
+        "resume_profile": req.profile,
+    }, ensure_ascii=False)[:9000]
+    try:
+        d = _ask_json(system, user, "apply_kit", 4500)
+        interview = []
+        for q in d.get("interview") or []:
+            if isinstance(q, dict) and str(q.get("q", "")).strip():
+                interview.append({"q": str(q["q"])[:240], "tip": str(q.get("tip", ""))[:240]})
+        kit = {
+            "cover_note": str(d.get("cover_note", "")).strip()[:1800],
+            "resume_tweaks": _strs(d.get("resume_tweaks"), 6, 260),
+            "checklist": _strs(d.get("checklist"), 9, 200),
+            "interview": interview[:6],
+            "note": str(d.get("note", ""))[:240],
+        }
+        if not kit["cover_note"]:
+            raise ValueError("Sarvam did not return a cover note. Please try again.")
+    except Exception as e:
+        raise _err(e)
+    return kit
+
+
+class FeedbackReq(BaseModel):
+    profile: Dict[str, Any] = {}
+    career: str = ""
+    question: str
+    answer: str
+    language: str = "English"
+
+
+@router.post("/career/feedback")
+def career_feedback(req: FeedbackReq):
+    if len(req.answer.strip()) < 15:
+        raise HTTPException(status_code=400, detail="Write or say a longer answer first.")
+    lang = req.language or "English"
+    system = (
+        "You are a friendly interview coach. Judge the student's answer to the question. "
+        'Return ONLY one JSON object with no markdown fences: {"score": integer from 0 to 10, "strengths": ["two short points"], '
+        '"improve": ["two short points"], "outline": "a stronger answer outline in 3 or 4 short steps, using only facts the student gave or the resume shows"}. '
+        "Never invent experience. Write strengths, improve and outline in " + lang + "."
+    )
+    user = json.dumps({"career": req.career[:80], "question": req.question[:300], "answer": req.answer[:1800], "resume_profile": req.profile}, ensure_ascii=False)[:8000]
+    try:
+        d = _ask_json(system, user, "interview_feedback", 2500)
+        try:
+            score = max(0, min(10, int(d.get("score", 0))))
+        except Exception:
+            score = 0
+        return {"score": score, "strengths": _strs(d.get("strengths"), 3, 200), "improve": _strs(d.get("improve"), 3, 200), "outline": str(d.get("outline", ""))[:700]}
+    except Exception as e:
+        raise _err(e)
+
+
+class NextReq(BaseModel):
+    profile: Dict[str, Any]
+    career: str
+    gap: Dict[str, Any]
+    learned: List[str] = []
+    roadmap_done: int = 0
+    roadmap_total: int = 0
+    apps: List[Dict[str, Any]] = []
+    today: str = ""
+    language: str = "English"
+
+
+@router.post("/career/next")
+def career_next(req: NextReq):
+    career = req.career.strip()[:80]
+    if not career:
+        raise HTTPException(status_code=400, detail="Choose a career first")
+    lang = req.language or "English"
+    gap = req.gap or {}
+    try:
+        base = max(0, min(100, int(gap.get("readiness", 0))))
+    except Exception:
+        base = 0
+    learned = set(req.learned)
+    skills = []
+    for s in gap.get("skills", []):
+        st = s.get("status")
+        if s.get("name") in learned and st != "have":
+            st = "have (self-reported)"
+        skills.append({"name": s.get("name"), "importance": s.get("importance"), "status": st})
+    remaining = [s["name"] for s in skills if s["status"] in ("missing", "partial")][:6]
+    tracked = set()
+    for a in req.apps:
+        try:
+            tracked.add(int(a.get("oppId")))
+        except Exception:
+            pass
+    readiness, source = min(100, base + min(15, 2 * len(learned))), "estimate from your progress"
+    try:
+        answers = prism_decide(
+            {"career": career, "skills_assessed": skills, "roadmap_progress": str(req.roadmap_done) + " of " + str(req.roadmap_total) + " tasks done",
+             "applications": [{"status": a.get("status")} for a in req.apps]},
+            {"ready": {"type": "noul", "instructions": "Is this student now prepared to apply for entry-level roles or internships in the target career, given their skills and progress?"}},
+        )
+        readiness = round(0.5 * base + 0.5 * float(answers["ready"].noul) * 100)
+        source = "sarvam-prism + your progress"
+    except Exception:
+        pass
+    try:
+        cands = [o for o in retrieve(career + " internship " + " ".join(remaining), _items(), 16) if o["id"] not in tracked][:10]
+    except Exception as e:
+        raise _err(e)
+    by_id = {o["id"]: o for o in cands}
+    view = [{"id": o["id"], "title": o["title"], "type": o["type"], "deadline": o.get("deadline"), "about": o["summary"][:120]} for o in cands]
+    system = (
+        "You are a supportive career coach. Using the student's progress, recommend what to do next. "
+        'Return ONLY one JSON object with no markdown fences: {"headline": "one encouraging sentence", "actions": [{"title": "", "why": ""}], '
+        '"focus_skills": ["up to 3 skills to work on now"], "opps": [{"id": 1, "reason": "one sentence"}]}. '
+        "actions: 3 or 4 concrete next steps, using the application list and deadlines relative to today. "
+        "opps: up to 4 ids chosen ONLY from the CANDIDATES. Never invent facts. Write in " + lang + ", keeping skill names in English."
+    )
+    user = json.dumps({
+        "today": req.today, "career": career, "skills_learned": sorted(learned), "skills_still_open": remaining,
+        "roadmap_tasks_done": req.roadmap_done, "roadmap_tasks_total": req.roadmap_total,
+        "applications": [{"title": a.get("title"), "status": a.get("status"), "deadline": a.get("deadline")} for a in req.apps][:15],
+        "CANDIDATES": view,
+    }, ensure_ascii=False)[:8000]
+    try:
+        d = _ask_json(system, user, "career_next", 3000)
+    except Exception as e:
+        raise _err(e)
+    actions = []
+    for a in d.get("actions") or []:
+        if isinstance(a, dict) and str(a.get("title", "")).strip():
+            actions.append({"title": str(a["title"])[:140], "why": str(a.get("why", ""))[:220]})
+    opps, seen = [], set()
+    for m in d.get("opps") or []:
+        try:
+            oid = int(m.get("id"))
+        except Exception:
+            continue
+        if oid in by_id and oid not in seen:
+            seen.add(oid)
+            opps.append(dict(by_id[oid], reason=str(m.get("reason", ""))[:240]))
+    return {
+        "readiness_before": base, "readiness_now": readiness, "readiness_source": source,
+        "headline": str(d.get("headline", ""))[:240], "actions": actions[:4],
+        "focus_skills": _strs(d.get("focus_skills"), 3, 60), "opps": opps[:4],
+    }

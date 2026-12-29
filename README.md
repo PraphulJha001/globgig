@@ -21,9 +21,9 @@ Students miss opportunities because they are scattered across hundreds of colleg
 | 3 | Personalised skill-gap analysis with a readiness score | Live |
 | 4 | Six-month learning roadmap, week by week, one click into the Planner | Live |
 | 5 | Matching internships and programmes highlighted on the globe | Live |
-| 6 | Help preparing applications | Coming next |
-| 7 | Application and deadline tracker | Coming next |
-| 8 | Recommendations that adapt to your progress | Coming next |
+| 6 | Help preparing applications | Live |
+| 7 | Application and deadline tracker | Live |
+| 8 | Recommendations that adapt to your progress | Live |
 
 The skill gap and roadmap are AI estimates based on the resume and general knowledge of the role. The app labels them that way.
 
@@ -82,6 +82,7 @@ Browser (globe.gl + plain JavaScript)           FastAPI backend                 
 | `POST /agent/chat`, `/agent/speak`, `/agent/transcribe` | Guides |
 | `POST /plan/parse`, `/plan/dictate`, `/plan/timetable`, `/plan/today` | Planner |
 | `POST /career/resume`, `/career/gap`, `/career/roadmap`, `/career/matches` | Career path |
+| `POST /career/apply-kit`, `/career/feedback`, `/career/next` | Application kit, interview feedback, progress-based next steps |
 | `GET /usage` | Sarvam usage by product |
 
 Interactive docs are at `/docs`.
@@ -128,6 +129,6 @@ static/        index.html and the front-end scripts
 
 ## Roadmap
 
-Application preparation help, an application and deadline tracker, progress-based recommendations, a Sarvam Voice Agents widget, a notification bell with browser alerts, real accounts, and a scheduled auto-feed.
+A Sarvam Voice Agents widget, a notification bell with browser alerts, real accounts, and a scheduled auto-feed.
 
 See `FEEDBACK.md` for our notes on the Sarvam APIs.

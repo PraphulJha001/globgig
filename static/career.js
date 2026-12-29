@@ -254,6 +254,7 @@
     if (C.matches && C.matches.length) {
       var all = el('div', 'row');
       all.appendChild(el('button', '', '🌍 Show all on the globe', function () { close(); showOnGlobe(C.matches); }));
+      all.appendChild(el('button', 'ghost', '📝 Next: prepare applications', function () { close(); if (window.GG_APPS) GG_APPS.open('apply'); }));
       card.appendChild(all);
       C.matches.forEach(function (m) {
         var item = el('div', 'item');
