@@ -17,3 +17,8 @@ Notes from building GlobGig with Sarvam's APIs.
 ## Suggestions
 - Document AI jobs need create, upload, poll and download-a-zip. A synchronous option for small single images would simplify posters and timetables.
 - A per-key usage-by-product view in the dashboard would help teams track credits. We built our own log (`/usage`) to do it.
+## More notes from the Planner, Career Path and deployment
+6. **Dictate audio formats.** It was not obvious from the docs which browser audio formats Dictate accepts (browsers record WebM or MP4). A short compatibility table would help.
+7. **Document AI needs several steps** (create job, upload, poll, download a zip) even for a one-page resume or image. A synchronous option for small files would simplify resume and timetable reading.
+8. **Prism is a great fit for scoring** a suggestion or a readiness check. More examples of writing good `noul` questions, and of how to mix several answers into one score, would help.
+9. **Concurrent features and credits.** With many features calling the API we added a per-product usage log and a daily cap. A per-key usage-by-product view in the dashboard would make this unnecessary.
