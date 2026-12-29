@@ -408,3 +408,7 @@ from agent import router as agent_router
 app.include_router(agent_router)
 
 
+
+
+from career import router as career_router
+app.include_router(career_router)
