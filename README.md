@@ -4,6 +4,8 @@
 
 **Live demo: https://globgig.onrender.com** (the free server sleeps when idle, so the first load can take up to a minute)
 
+![GlobGig](docs/globe.png)
+
 GlobGig is a career companion built around a 3D globe. A student uploads a resume, picks a career, gets a skill-gap analysis and a six-month roadmap, and finds matching courses, internships and contests on the globe, in Indian languages and English. Sarvam AI finds, tags, matches, translates, speaks, vets and plans.
 
 Built for the **Indus AI Year-End Hackathon by Sarvam** by Praphul Chandra Jha.
@@ -37,6 +39,36 @@ The skill gap and roadmap are AI estimates based on the resume and general knowl
 - **Planner:** add exams by typing, speaking (Sarvam Dictate) or a timetable photo (Sarvam Vision). Add a course schedule and it becomes dated tasks. A Today view shows what to do, warns about clashes with exams and exports a calendar file.
 - **Suggest an opportunity:** paste a link, text or a poster. Sarvam extracts it and runs a trust check before it reaches the globe.
 - **Auto-feed:** a script reads real college pages and adds opportunities, calling Sarvam only when a page has changed.
+
+## Screenshots
+
+**The globe, filtered to a student's profile**
+
+![The globe, filtered to a student's profile](docs/globe.png)
+
+**A guide answering and highlighting matches**
+
+![A guide answering and highlighting matches](docs/guide.png)
+
+**Skill-gap analysis with a readiness score**
+
+![Skill-gap analysis with a readiness score](docs/career-gap.png)
+
+**Six-month roadmap**
+
+<img src="docs/roadmap.png" width="31%" alt="Six-month roadmap"> <img src="docs/roadmap2.png" width="31%" alt="Six-month roadmap"> <img src="docs/roadmap3.png" width="31%" alt="Six-month roadmap">
+
+**Planner: Today view**
+
+![Planner: Today view](docs/planner.png)
+
+**Applications: prepare, track and plan next steps**
+
+<img src="docs/applications.png" width="30%" alt="Applications: prepare, track and plan next steps"> <img src="docs/applications2.png" width="30%" alt="Applications: prepare, track and plan next steps"> <img src="docs/applications3.png" width="30%" alt="Applications: prepare, track and plan next steps"> <img src="docs/applications4.png" width="30%" alt="Applications: prepare, track and plan next steps">
+
+**Sarvam usage by product (/usage)**
+
+![Sarvam usage by product (/usage)](docs/usage.png)
 
 ## Sarvam products used
 
